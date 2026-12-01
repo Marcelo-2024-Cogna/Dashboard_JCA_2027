@@ -30,3 +30,5 @@ data/cache/*
 !data/cache/.gitkeep
 # Alvo do deploy (usuario@servidor) deste computador; nunca versionar.
 deploy/deploy.local.ps1
+# Documentos de feedback de testes de terceiros; não fazem parte do produto versionado.
+feedback_teste_terceiros/
