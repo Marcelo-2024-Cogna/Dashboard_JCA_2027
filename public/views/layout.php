@@ -30,7 +30,7 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><?= htmlspecialchars($pageTitle) ?> · Métricas Jeito Cogna Ágil</title>
+  <title><?= htmlspecialchars($pageTitle) ?> · Métricas Ágeis · Jeito Cogna Ágil</title>
   <link rel="stylesheet" href="<?= $base ?>/assets/css/app.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/app.css') ?>" />
   <!-- Base URL + libs + núcleo JS carregados ANTES do conteúdo, para que os
        scripts inline das views já encontrem window.App e window.Charts. -->
@@ -61,11 +61,10 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <!-- ── Sidebar / Menu ── -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="logo">📊</div>
-      <div>
-        <div class="title">Métricas Ágil</div>
-        <div class="subtitle">Jeito Cogna Ágil</div>
-      </div>
+      <!-- PLACEHOLDER: substituir pelo SVG oficial do logo Cogna -->
+      <div class="brand-logo" role="img" aria-label="cogna"><span class="brand-dot" aria-hidden="true"></span>cogna</div>
+      <div class="title">Métricas Ágeis</div>
+      <div class="subtitle">Jeito Cogna Ágil</div>
     </div>
     <ul class="nav">
       <?php foreach ($menuMain as $sec): $url = $sec === 'overview' ? "$base/" : "$base/metricas/$sec"; ?>
@@ -90,7 +89,7 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <header class="header">
     <div class="header-title">
       <h2><?= htmlspecialchars($pageTitle) ?></h2>
-      <span class="app-brand">Métricas Jeito Cogna Ágil
+      <span class="app-brand">Métricas Ágeis · Jeito Cogna Ágil
         <?php if (!empty($appVersion)): ?><span class="app-version"><?= htmlspecialchars($appVersion) ?></span><?php endif; ?>
       </span>
     </div>

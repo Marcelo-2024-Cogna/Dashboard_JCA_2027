@@ -10,9 +10,12 @@
  *   1.5 → migração para banco relacional + serviço batch de catálogo e
  *         extração sob demanda com modal de seleção (em andamento).
  *   1.6 → modais de listagem com link Jira, sinalizadores de cor, Como é
- *         calculado redesenhado, jornada persistente.
+ *         calculado redesenhado, jornada persistente (congelada em
+ *         c:\xampp\htdocs\dashboard-v1.6).
+ *   1.7 → nova identidade visual (paleta Cogna/THC, tema claro) e
+ *         cabeçalho com logo Cogna (em andamento).
  */
 return [
-    'number' => '1.6',
-    'label'  => 'v1.6',
+    'number' => '1.7',
+    'label'  => 'v1.7',
 ];

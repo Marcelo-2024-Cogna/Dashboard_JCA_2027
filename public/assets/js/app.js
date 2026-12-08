@@ -237,10 +237,10 @@
     const box = document.getElementById('active-filters');
     if (!box) return;
     const chips = [
-      { label: 'Jornada', value: cur.jornada, ac: '#6366f1' },
-      { label: 'Time',    value: cur.time,    ac: '#22d3ee' },
-      { label: 'Versão',  value: cur.versao,  ac: '#f59e0b' },
-      { label: 'Sprint',  value: cur.sprint,  ac: '#10b981' },
+      { label: 'Jornada', value: cur.jornada, ac: 'var(--thc-primary)' },
+      { label: 'Time',    value: cur.time,    ac: 'var(--thc-info)' },
+      { label: 'Versão',  value: cur.versao,  ac: 'var(--thc-heat-mid)' },
+      { label: 'Sprint',  value: cur.sprint,  ac: 'var(--thc-positive)' },
     ].filter(c => c.value);
     // DOM + textContent: o valor vem da URL (não confiável).
     box.textContent = '';
