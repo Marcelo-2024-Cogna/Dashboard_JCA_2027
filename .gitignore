@@ -32,3 +32,6 @@ data/cache/*
 deploy/deploy.local.ps1
 # Documentos de feedback de testes de terceiros; não fazem parte do produto versionado.
 feedback_teste_terceiros/
+# Arquivos de referência/template de terceiros (planilhas, JQL de comparativo, etc.);
+# não fazem parte do produto versionado. Pasta de destino padrão para esse tipo de arquivo.
+feedback_teste-terceiros_templates/
