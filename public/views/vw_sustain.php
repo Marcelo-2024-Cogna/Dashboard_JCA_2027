@@ -110,10 +110,10 @@
     const hTotal = items.reduce((a,i)=>a+(Number(i.tempo_gasto_horas)||0),0);
     const pct = hTotal>0 ? (hSust/hTotal*100) : 0;
     const cards = [
-      { label:'Itens de Sustentação', val: sustItems.length, sub:'incidentes, SS, suporte', ac:'#f97316' },
-      { label:'Horas em Sustentação', val: hSust.toFixed(0),  sub:'tempo gasto',            ac:'#f43f5e' },
-      { label:'% do Esforço Total',   val: pct.toFixed(1)+'%', sub:'sustentação / total',    ac: pct>30?'#f43f5e':'#f59e0b' },
-      { label:'Horas em Valor',       val: (hTotal-hSust).toFixed(0), sub:'entrega de valor',  ac:'#10b981' },
+      { label:'Itens de Sustentação', val: sustItems.length, sub:'incidentes, SS, suporte', ac:Charts.cores.warnLow },
+      { label:'Horas em Sustentação', val: hSust.toFixed(0),  sub:'tempo gasto',            ac:Charts.cores.attention },
+      { label:'% do Esforço Total',   val: pct.toFixed(1)+'%', sub:'sustentação / total',    ac: pct>30?Charts.cores.attention:Charts.cores.warn },
+      { label:'Horas em Valor',       val: (hTotal-hSust).toFixed(0), sub:'entrega de valor',  ac:Charts.cores.positive },
     ];
     document.getElementById('su-kpis').innerHTML = cards.map(k=>`
       <div class="kpi" style="--ac:${k.ac}"><div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
@@ -147,7 +147,7 @@
     const keys = Object.keys(g).sort((a,b)=>g[b]-g[a]);
     Charts.make('su-tipos', {
       type:'doughnut',
-      data:{ labels:keys, datasets:[{ data:keys.map(k=>g[k]), backgroundColor:keys.map((_,i)=>Charts.color(i+3)), borderColor:'#1a1d27', borderWidth:3, hoverOffset:6 }]},
+      data:{ labels:keys, datasets:[{ data:keys.map(k=>g[k]), backgroundColor:keys.map((_,i)=>Charts.color(i+3)), borderColor:Charts.cores.surface, borderWidth:3, hoverOffset:6 }]},
       options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'right'}}, cutout:'58%' }
     });
   }

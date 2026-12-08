@@ -22,6 +22,11 @@
     track:     '#EDF2F7',
     mean:      '#1A202C',
     surface:   '#FFFFFF',
+    warnLow:   '#F7BB84',
+    lilac:     '#A876E8',
+    warnText:  '#8A6A00',
+    positiveText: '#276749',
+    attentionText: '#C53030',
   };
 
   // Defaults globais do Chart.js

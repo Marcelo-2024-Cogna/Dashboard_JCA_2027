@@ -122,10 +122,10 @@
     const emRisco = list.filter(e=>e.completude>0 && e.completude<50).length;
     const naoIniciados = list.filter(e=>e.completude===0).length;
     const cards = [
-      { label:'Épicos (com itens)', val: total,        sub:'na seleção',        ac:'#6366f1' },
-      { label:'Concluídos',         val: concluidos,   sub:'100% entregue',     ac:'#10b981' },
-      { label:'Em Risco',           val: emRisco,      sub:'< 50% completo',    ac:'#f97316' },
-      { label:'Não Iniciados',      val: naoIniciados, sub:'0% entregue',       ac:'#7c8aaa' },
+      { label:'Épicos (com itens)', val: total,        sub:'na seleção',        ac:Charts.cores.primary },
+      { label:'Concluídos',         val: concluidos,   sub:'100% entregue',     ac:Charts.cores.positive },
+      { label:'Em Risco',           val: emRisco,      sub:'< 50% completo',    ac:Charts.cores.warnLow },
+      { label:'Não Iniciados',      val: naoIniciados, sub:'0% entregue',       ac:Charts.cores.muted },
     ];
     document.getElementById('ep-kpis').innerHTML = cards.map(k=>`
       <div class="kpi" style="--ac:${k.ac}"><div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
@@ -154,10 +154,10 @@
       else faixas['Não iniciado (0%)']++;
     });
     const keys = Object.keys(faixas);
-    const colors = [Charts.color(2), Charts.color(1), Charts.color(6), '#7c8aaa'];
+    const colors = [Charts.color(2), Charts.color(1), Charts.color(6), Charts.cores.muted];
     Charts.make('ep-prog', {
       type:'doughnut',
-      data:{ labels:keys, datasets:[{ data:keys.map(k=>faixas[k]), backgroundColor:colors, borderColor:'#1a1d27', borderWidth:3, hoverOffset:6 }]},
+      data:{ labels:keys, datasets:[{ data:keys.map(k=>faixas[k]), backgroundColor:colors, borderColor:Charts.cores.surface, borderWidth:3, hoverOffset:6 }]},
       options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'right'}}, cutout:'58%' }
     });
   }

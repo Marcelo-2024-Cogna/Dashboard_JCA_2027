@@ -37,8 +37,8 @@
   const f2 = v => (v == null ? '—' : nf2.format(v));
   const sinal = v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf2.format(Math.abs(v));
 
-  const COR_JORNADA = '#9333ea';                       // roxo (destaque da jornada)
-  const COR_PIS = ['#cbd5e1', '#fbbf24', '#8f9bff', '#22d3ee'];   // PI 1 cinza · 2 âmbar · 3 lilás · 4 (corrente) ciano
+  const COR_JORNADA = Charts.cores.purple;                       // roxo (destaque da jornada)
+  const COR_PIS = [Charts.cores.muted, Charts.cores.warn, Charts.cores.lilac, Charts.cores.info];   // PI 1 cinza · 2 âmbar · 3 lilás · 4 (corrente) ciano
   const corPi = i => COR_PIS[i % COR_PIS.length];
 
   function mensagem(tipo, titulo, texto) {
@@ -121,10 +121,10 @@
       val: jr && jr.produtividade_ponderada != null ? f2(jr.produtividade_ponderada) + ' h/pt' : '—',
       sub: ref && jr ? ref.desc_pi + ' · ponderada: ' + nf0.format(jr.horas) + ' h ÷ ' + nf0.format(jr.pontos) + ' pts'
         + (jr.produtividade_media_simples != null ? ' · média simples ' + f2(jr.produtividade_media_simples) : '') : 'sem dados' });
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_melhor', MET, { rotulo: 'Melhor time', mini: true }), label: 'Melhor time (menos h/pt)', ac: '#10b981', val: melhor ? f2(melhor.v) + ' h/pt' : '—', sub: melhor ? melhor.nome : 'sem dados' });
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_pior', MET, { rotulo: 'Pior time', mini: true }), label: 'Pior time (mais h/pt)', ac: '#f43f5e', val: pior ? f2(pior.v) + ' h/pt' : '—', sub: pior ? pior.nome : 'sem dados' });
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_melhor', MET, { rotulo: 'Melhor time', mini: true }), label: 'Melhor time (menos h/pt)', ac: Charts.cores.positive, val: melhor ? f2(melhor.v) + ' h/pt' : '—', sub: melhor ? melhor.nome : 'sem dados' });
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_pior', MET, { rotulo: 'Pior time', mini: true }), label: 'Pior time (mais h/pt)', ac: Charts.cores.attention, val: pior ? f2(pior.v) + ' h/pt' : '—', sub: pior ? pior.nome : 'sem dados' });
 
-    let varVal = '—', varSub = 'sem PI anterior com dados', varAc = '#8f9bff';
+    let varVal = '—', varSub = 'sem PI anterior com dados', varAc = Charts.cores.lilac;
     if (jr && ja && jr.produtividade_ponderada != null && ja.produtividade_ponderada != null) {
       const dlt = jr.produtividade_ponderada - ja.produtividade_ponderada;
       const pct = ja.produtividade_ponderada > 0 ? dlt / ja.produtividade_ponderada * 100 : null;
@@ -132,12 +132,12 @@
       varVal = seta + sinal(dlt) + ' h/pt';
       varSub = (dlt < 0 ? 'melhorou' : dlt > 0 ? 'piorou' : 'estável') + ' vs ' + ant.desc_pi + ' (' + f2(ja.produtividade_ponderada) + ')'
         + (pct != null ? ' · ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + nf1.format(Math.abs(pct)) + '%' : '');
-      varAc = dlt < 0 ? '#10b981' : dlt > 0 ? '#fbbf24' : '#8f9bff';
+      varAc = dlt < 0 ? Charts.cores.positive : dlt > 0 ? Charts.cores.warn : Charts.cores.lilac;
     }
     cards.push({ ajuda: () => window.App.Legenda.botao('pd_variacao', MET, { rotulo: 'Variação vs PI anterior', mini: true }), label: 'Variação vs PI anterior', ac: varAc, val: varVal, sub: varSub });
 
     const sg = j.sugestao_proxima_pi;
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_sugestao', MET, { rotulo: 'Sugestão para a próxima PI', mini: true }), label: 'Sugestão p/ próxima PI', ac: '#22d3ee', val: sg ? f2(sg.valor) + ' h/pt' : '—',
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_sugestao', MET, { rotulo: 'Sugestão para a próxima PI', mini: true }), label: 'Sugestão p/ próxima PI', ac: Charts.cores.info, val: sg ? f2(sg.valor) + ' h/pt' : '—',
       sub: sg ? 'ponderada da ' + sg.pi_origem + ' (fechada) · somente leitura' : 'nenhuma PI fechada com dados' });
 
     const grid = el('div', 'kpi-grid');
@@ -192,7 +192,7 @@
         if (!bar) return;
         const { ctx } = chart;
         ctx.save();
-        ctx.font = '700 22px Segoe UI, sans-serif'; ctx.fillStyle = '#c084fc';
+        ctx.font = '700 22px Segoe UI, sans-serif'; ctx.fillStyle = Charts.cores.purple;
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         ctx.fillText(valor == null ? 'sem dados' : nf2.format(valor), bar.x + 12, bar.y);
         ctx.restore();
@@ -209,8 +209,8 @@
           tooltip: { callbacks: { label: () => valor == null ? 'sem dados' : f2(valor) + ' h/pt = ' + nf0.format(jr.horas) + ' h ÷ ' + nf0.format(jr.pontos) + ' pts' } },
         },
         scales: {
-          x: { beginAtZero: true, grid: { color: '#22263a' }, ticks: { callback: v => nf0.format(v) } },
-          y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 13, weight: '600' } } },
+          x: { beginAtZero: true, grid: { color: Charts.cores.grid }, ticks: { callback: v => nf0.format(v) } },
+          y: { grid: { display: false }, ticks: { color: Charts.cores.text, font: { size: 13, weight: '600' } } },
         },
       },
       plugins: [plugin],
@@ -258,9 +258,9 @@
             const v = ds.data[i];
             ctx.font = '700 11.5px Segoe UI, sans-serif';
             if (v == null) {      // sem dados: "—", nunca 0
-              ctx.fillStyle = '#7c8aaa'; ctx.fillText('—', bar.x, scales.y.getPixelForValue(0) - 6);
+              ctx.fillStyle = Charts.cores.muted; ctx.fillText('—', bar.x, scales.y.getPixelForValue(0) - 6);
             } else {
-              ctx.fillStyle = '#e2e8f0'; ctx.fillText(nf2.format(v), bar.x, bar.y - 6);
+              ctx.fillStyle = Charts.cores.text; ctx.fillText(nf2.format(v), bar.x, bar.y - 6);
             }
           });
         });
@@ -287,8 +287,8 @@
           },
         },
         scales: {
-          x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 12 }, maxRotation: 0, autoSkip: false } },
-          y: { beginAtZero: true, grace: '10%', title: { display: true, text: 'horas por ponto' }, grid: { color: '#22263a' } },
+          x: { grid: { display: false }, ticks: { color: Charts.cores.text, font: { size: 12 }, maxRotation: 0, autoSkip: false } },
+          y: { beginAtZero: true, grace: '10%', title: { display: true, text: 'horas por ponto' }, grid: { color: Charts.cores.grid } },
         },
       },
       plugins: [plugin],

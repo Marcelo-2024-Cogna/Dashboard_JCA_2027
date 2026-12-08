@@ -35,10 +35,10 @@
 
   // faixa: >=80 verde, >=60 âmbar, senão vermelho
   function faixa(v, meta) {
-    if (v == null) return { cor: '#7c8aaa', cls: 'prev-pct-na' };
-    if (v >= meta) return { cor: '#10b981', cls: 'prev-pct-ok' };
-    if (v >= 60)   return { cor: '#f59e0b', cls: 'prev-pct-warn' };
-    return { cor: '#f43f5e', cls: 'prev-pct-bad' };
+    if (v == null) return { cor: Charts.cores.muted, cls: 'prev-pct-na' };
+    if (v >= meta) return { cor: Charts.cores.positive, cls: 'prev-pct-ok' };
+    if (v >= 60)   return { cor: Charts.cores.warn, cls: 'prev-pct-warn' };
+    return { cor: Charts.cores.attention, cls: 'prev-pct-bad' };
   }
 
   function mensagem(tipo, titulo, texto) {
@@ -97,13 +97,13 @@
 
   // Destino do escopo inicial: ordem, rótulo e cor (distintas sobre fundo escuro).
   const BALDES = [
-    ['entregue_na_janela',     'Entregue na janela',      '#10b981'],
-    ['entregue_apos_janela',   'Entregue após a janela',  '#22d3ee'],
-    ['transbordo_aberto',      'Transbordo aberto',       '#f59e0b'],
-    ['nao_concluido_na_janela','Não concluído na janela', '#f43f5e'],
-    ['devolvido_backlog',      'Devolvido ao backlog',    '#a78bfa'],
-    ['cancelado',              'Cancelado',               '#94a3b8'],
-    ['fora_da_extracao',       'Fora da extração',        '#6366f1'],
+    ['entregue_na_janela',     'Entregue na janela',      Charts.cores.positive],
+    ['entregue_apos_janela',   'Entregue após a janela',  Charts.cores.info],
+    ['transbordo_aberto',      'Transbordo aberto',       Charts.cores.warn],
+    ['nao_concluido_na_janela','Não concluído na janela', Charts.cores.attention],
+    ['devolvido_backlog',      'Devolvido ao backlog',    Charts.cores.purple],
+    ['cancelado',              'Cancelado',               Charts.cores.muted],
+    ['fora_da_extracao',       'Fora da extração',        Charts.cores.primary],
   ];
   const fmtVar = v => (v == null ? '—' : (v > 0 ? '+' : '') + nf0.format(v));
   const bal = (t, k) => ((t.baldes || {})[k]) || { sp_baseline: 0, itens: 0 };
@@ -114,11 +114,11 @@
     const tr = t.transbordo || {}, ea = t.escopo_adicionado || {};
     const cards = [
       { ajuda: () => window.App.Legenda.botao('prev_previsibilidade', MET, { rotulo: 'Previsibilidade', mini: true }), label: 'Previsibilidade', val: fmtPct(t.previsibilidade_pct), sub: 'meta ' + meta + '% · entregue do planejado / escopo inicial', ac: fx.cor },
-      { ajuda: () => window.App.Legenda.botao('prev_committed', MET, { rotulo: 'Escopo Inicial', mini: true }), label: 'Escopo Inicial (SPE da baseline)', val: fmtSp(t.committed), sub: 'SPE planejado para a janela (' + ((t.itens || {}).committed || 0) + ' itens)', ac: '#6366f1' },
-      { ajuda: () => window.App.Legenda.botao('prev_entregue', MET, { rotulo: 'Entregue do planejado', mini: true }), label: 'Entregue do planejado (SP atuais)', val: fmtSp(t.delivered_planned), sub: 'SP atuais dos itens planejados hoje entregues (' + ((t.itens || {}).delivered_planned || 0) + ' itens)', ac: '#10b981' },
-      { ajuda: () => window.App.Legenda.botao('prev_transbordo', MET, { rotulo: 'Transbordo', mini: true }), label: 'Transbordo', val: fmtSp(tr.sp_baseline) + (tr.pct == null ? '' : ' · ' + fmtPct(tr.pct)), sub: 'SPE replanejado para sprint futura: entregue após a janela + aberto (' + (tr.itens || 0) + ' itens)', ac: '#f59e0b' },
-      { ajuda: () => window.App.Legenda.botao('prev_variacao', MET, { rotulo: 'Variação de estimativa', mini: true }), label: 'Variação de estimativa', val: fmtVar(t.variacao_estimativa), sub: 'SP atuais − SPE da baseline nos itens entregues do planejado', ac: '#a78bfa' },
-      { ajuda: () => window.App.Legenda.botao('prev_escopo_adicionado', MET, { rotulo: 'Escopo adicionado', mini: true }), label: 'Escopo adicionado', val: fmtSp(ea.sp), sub: 'SP atuais na janela fora da baseline janelada (' + (ea.itens || 0) + ' itens)', ac: '#22d3ee' },
+      { ajuda: () => window.App.Legenda.botao('prev_committed', MET, { rotulo: 'Escopo Inicial', mini: true }), label: 'Escopo Inicial (SPE da baseline)', val: fmtSp(t.committed), sub: 'SPE planejado para a janela (' + ((t.itens || {}).committed || 0) + ' itens)', ac: Charts.cores.primary },
+      { ajuda: () => window.App.Legenda.botao('prev_entregue', MET, { rotulo: 'Entregue do planejado', mini: true }), label: 'Entregue do planejado (SP atuais)', val: fmtSp(t.delivered_planned), sub: 'SP atuais dos itens planejados hoje entregues (' + ((t.itens || {}).delivered_planned || 0) + ' itens)', ac: Charts.cores.positive },
+      { ajuda: () => window.App.Legenda.botao('prev_transbordo', MET, { rotulo: 'Transbordo', mini: true }), label: 'Transbordo', val: fmtSp(tr.sp_baseline) + (tr.pct == null ? '' : ' · ' + fmtPct(tr.pct)), sub: 'SPE replanejado para sprint futura: entregue após a janela + aberto (' + (tr.itens || 0) + ' itens)', ac: Charts.cores.warn },
+      { ajuda: () => window.App.Legenda.botao('prev_variacao', MET, { rotulo: 'Variação de estimativa', mini: true }), label: 'Variação de estimativa', val: fmtVar(t.variacao_estimativa), sub: 'SP atuais − SPE da baseline nos itens entregues do planejado', ac: Charts.cores.purple },
+      { ajuda: () => window.App.Legenda.botao('prev_escopo_adicionado', MET, { rotulo: 'Escopo adicionado', mini: true }), label: 'Escopo adicionado', val: fmtSp(ea.sp), sub: 'SP atuais na janela fora da baseline janelada (' + (ea.itens || 0) + ' itens)', ac: Charts.cores.info },
     ];
     const grid = el('div', 'kpi-grid');
     cards.forEach(c => {
@@ -140,9 +140,9 @@
         const { ctx, chartArea, scales } = chart;
         const x = scales.x.getPixelForValue(meta);
         ctx.save();
-        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = Charts.cores.text; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
-        ctx.setLineDash([]); ctx.fillStyle = '#e2e8f0'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+        ctx.setLineDash([]); ctx.fillStyle = Charts.cores.text; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Meta ' + meta + '%', x, chartArea.top - 6);
         ctx.restore();
       },
@@ -155,16 +155,16 @@
         const { ctx, scales } = chart;
         const meta = chart.getDatasetMeta(0);
         ctx.save();
-        ctx.font = '600 12px Segoe UI, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 12px Segoe UI, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = Charts.cores.text;
         meta.data.forEach((bar, i) => {
           const v = valores[i];
           const xBase = v == null ? scales.x.getPixelForValue(0) : bar.x;
           const txt = v == null ? 'sem escopo inicial' : nf1.format(v) + '%';
           // Caixa com fundo da superfície: a linha tracejada da meta não corta o rótulo.
           const w = ctx.measureText(txt).width;
-          ctx.fillStyle = '#1a1d27';
+          ctx.fillStyle = Charts.cores.surface;
           ctx.fillRect(xBase + 4, bar.y - 9, w + 8, 18);
-          ctx.fillStyle = '#e2e8f0';
+          ctx.fillStyle = Charts.cores.text;
           ctx.fillText(txt, xBase + 8, bar.y);
         });
         ctx.restore();
@@ -191,7 +191,7 @@
     card.appendChild(wrap);
 
     const leg = el('div', 'prev-legenda');
-    [['#10b981', '≥ ' + meta + '%'], ['#f59e0b', '≥ 60%'], ['#f43f5e', '< 60%']].forEach(([c, t]) => {
+    [[Charts.cores.positive, '≥ ' + meta + '%'], [Charts.cores.warn, '≥ 60%'], [Charts.cores.attention, '< 60%']].forEach(([c, t]) => {
       const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, t); leg.appendChild(s);
     });
     card.appendChild(leg);
@@ -264,7 +264,7 @@
       afterDatasetsDraw(chart) {
         const { ctx, scales } = chart, m = chart.getDatasetMeta(chart.data.datasets.length - 1);
         ctx.save();
-        ctx.font = '600 12px Segoe UI, sans-serif'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 12px Segoe UI, sans-serif'; ctx.textBaseline = 'middle'; ctx.fillStyle = Charts.cores.text;
         m.data.forEach((bar, i) => ctx.fillText(fmtSp(totais[i]) + ' SPE', scales.x.getPixelForValue(totais[i]) + 8, bar.y));
         ctx.restore();
       },
@@ -275,7 +275,7 @@
         labels: times.map(t => t.time),
         datasets: BALDES.map(([k, nome, cor]) => ({
           label: nome, data: times.map(t => bal(t, k).sp_baseline),
-          backgroundColor: cor, borderColor: '#1a1d27', borderWidth: 1, barThickness: 24,
+          backgroundColor: cor, borderColor: Charts.cores.surface, borderWidth: 1, barThickness: 24,
         })),
       },
       options: {

@@ -43,10 +43,10 @@
     ['entregues',       'Entregues'],
   ];
   const SEGS = [
-    { k: 'sustentacao',     nome: 'Sustentação',                 cor: '#cbd5e1', txt: '#1e293b' },
-    { k: 'valor_sem_epico', nome: 'Entrega de Valor (sem épico)', cor: '#9333ea', txt: '#fbbf24' },
-    { k: 'valor_com_epico', nome: 'Entrega de Valor (com épico)', cor: '#8f9bff', txt: '#ffffff' },
-    { k: 'capacidade',      nome: 'Capacidade',                  cor: '#0072c6', txt: '#ffffff' },
+    { k: 'sustentacao',     nome: 'Sustentação',                 cor: Charts.cores.muted, txt: Charts.cores.surface },
+    { k: 'valor_sem_epico', nome: 'Entrega de Valor (sem épico)', cor: Charts.cores.purple, txt: Charts.cores.warn },
+    { k: 'valor_com_epico', nome: 'Entrega de Valor (com épico)', cor: Charts.cores.primary, txt: Charts.cores.surface },
+    { k: 'capacidade',      nome: 'Capacidade',                  cor: Charts.cores.info, txt: Charts.cores.surface },
   ];
 
   function mensagem(tipo, titulo, texto) {
@@ -108,13 +108,13 @@
     const pct = (a, t) => (t > 0 ? nf1.format(a / t * 100) + '%' : '—');
     const cards = [
       { ajuda: () => window.App.Legenda.botao('pr_velocidade', MET, { rotulo: 'Velocidade', mini: true }), label: 'Velocidade', val: fmt(b.velocidade.total),
-        sub: 'sustentação ' + fmt(b.velocidade.sustentacao) + ' · capacidade ' + fmt(b.velocidade.capacidade), ac: '#0072c6' },
+        sub: 'sustentação ' + fmt(b.velocidade.sustentacao) + ' · capacidade ' + fmt(b.velocidade.capacidade), ac: Charts.cores.info },
       { ajuda: () => window.App.Legenda.botao('pr_pi_planning', MET, { rotulo: 'PI Planning', mini: true }), label: 'Comprometido no PI Planning', val: fmt(b.pi_planning.total),
-        sub: pct(b.pi_planning.total, b.velocidade.total) + ' da velocidade (SPE da baseline)', ac: '#8f9bff' },
+        sub: pct(b.pi_planning.total, b.velocidade.total) + ' da velocidade (SPE da baseline)', ac: Charts.cores.primary },
       { ajuda: () => window.App.Legenda.botao('pr_sprint_planning', MET, { rotulo: 'Sprint Planning', mini: true }), label: 'Sprint Planning', val: fmt(b.sprint_planning.total),
-        sub: 'Δ ' + fmtD(dl.pi_planning_para_sprint_planning.total) + ' vs PI Planning (novas histórias, cancelamentos, remanejamentos)', ac: '#9333ea' },
+        sub: 'Δ ' + fmtD(dl.pi_planning_para_sprint_planning.total) + ' vs PI Planning (novas histórias, cancelamentos, remanejamentos)', ac: Charts.cores.purple },
       { ajuda: () => window.App.Legenda.botao('pr_entregue', MET, { rotulo: 'Entregue', mini: true }), label: 'Entregue', val: fmt(b.entregues.total),
-        sub: 'Δ ' + fmtD(dl.sprint_planning_para_entregues.total) + ' vs Sprint Planning · ' + pct(b.entregues.total, b.sprint_planning.total) + ' do Sprint Planning', ac: '#10b981' },
+        sub: 'Δ ' + fmtD(dl.sprint_planning_para_entregues.total) + ' vs Sprint Planning · ' + pct(b.entregues.total, b.sprint_planning.total) + ' do Sprint Planning', ac: Charts.cores.positive },
     ];
     const grid = el('div', 'kpi-grid');
     cards.forEach(c => {
@@ -158,12 +158,12 @@
         BARRAS.forEach(([k], i) => {
           const tot = d.barras[k].total;
           const x = scales.x.getPixelForValue(tot) + 8, y = m0.data[i].y;
-          ctx.font = '700 14px Segoe UI, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0';
+          ctx.font = '700 14px Segoe UI, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = Charts.cores.text;
           const txt = nf.format(tot);
           ctx.fillText(txt, x, y);
           if (deltas[i] != null && deltas[i] !== 0) {
             ctx.font = '600 11px Segoe UI, sans-serif';
-            ctx.fillStyle = deltas[i] > 0 ? '#34d399' : '#fda4af';
+            ctx.fillStyle = deltas[i] > 0 ? Charts.cores.positiveText : Charts.cores.attentionText;
             ctx.fillText('Δ ' + fmtD(deltas[i]), x + ctx.measureText(txt).width + 12, y);
           }
         });
@@ -183,10 +183,10 @@
         const passo = m[1].y - m[0].y, meia = passo / 2;
         const topo = m[0].y - meia, meio = (m[2].y + m[3].y) / 2, base = m[3].y + meia;
         ctx.save();
-        ctx.strokeStyle = '#2e3349'; ctx.lineWidth = 1;
+        ctx.strokeStyle = Charts.cores.grid; ctx.lineWidth = 1;
         [topo, meio, base].forEach(y => { ctx.beginPath(); ctx.moveTo(2, y); ctx.lineTo(chartArea.left, y); ctx.stroke(); });
         ctx.beginPath(); ctx.moveTo(chartArea.left, topo); ctx.lineTo(chartArea.left, base); ctx.stroke();
-        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 12px Segoe UI, sans-serif';
+        ctx.fillStyle = Charts.cores.text; ctx.font = '600 12px Segoe UI, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         [['Planejado', (topo + meio) / 2], ['Entregue', (meio + base) / 2]].forEach(([t, y]) => {
           ctx.save(); ctx.translate(12, y); ctx.rotate(-Math.PI / 2); ctx.fillText(t, 0, 0); ctx.restore();
@@ -222,7 +222,7 @@
 
     // Datasets por segmento; guarda início/fim de cada barra p/ posicionar o rótulo.
     const datasets = SEGS.map(s => ({
-      label: s.nome, backgroundColor: s.cor, borderColor: '#1a1d27', borderWidth: 1, barThickness: 40,
+      label: s.nome, backgroundColor: s.cor, borderColor: Charts.cores.surface, borderWidth: 1, barThickness: 40,
       data: BARRAS.map(([k]) => (b[k][s.k] == null ? 0 : b[k][s.k])),
     }));
     const marca = {
@@ -254,8 +254,8 @@
           },
         },
         scales: {
-          x: { stacked: true, min: 0, ticks: { precision: 0 }, grid: { color: '#22263a' } },
-          y: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 13 } } },
+          x: { stacked: true, min: 0, ticks: { precision: 0 }, grid: { color: Charts.cores.grid } },
+          y: { stacked: true, grid: { display: false }, ticks: { color: Charts.cores.text, font: { size: 13 } } },
         },
       },
       plugins: [marca, pluginRotulos(d), pluginGrupos()],

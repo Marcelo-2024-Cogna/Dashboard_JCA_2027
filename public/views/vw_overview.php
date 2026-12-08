@@ -123,7 +123,7 @@
     'Desenvolvimento': 'desenvolvimento', 'Aguardando homologação': 'aguardando_homologacao',
     'Homologação': 'homologacao', 'Aguardando implantação': 'aguardando_implantacao', 'Implantação': 'implantacao',
   };
-  const COR_NIVEL = { verde: '#10b981', amarelo: '#f59e0b', vermelho: '#f43f5e', neutro: '#6366f1' };
+  const COR_NIVEL = { verde: Charts.cores.positive, amarelo: Charts.cores.warn, vermelho: Charts.cores.attention, neutro: Charts.cores.primary };
   // Aplica o sinal de cor ao número do KPI e uma barra lateral no cartão (amarelo/vermelho).
   function sinalKpi(k, r) {
     const val = k.querySelector('.kpi-val');
@@ -225,18 +225,18 @@
     const ef = d.gadgets.efficiency_baseline || {};
     const rotulo = 'Eficiência: custo real por SP';
     if (ef.estado !== 'ok') {
-      return kpi(rotulo, '—', ef.motivo || 'Sem itens de valor entregues na janela.', '#22d3ee');
+      return kpi(rotulo, '—', ef.motivo || 'Sem itens de valor entregues na janela.', Charts.cores.info);
     }
     const sub = ef.baseline_h_por_sp == null
       ? 'sem baseline cadastrado'
       : 'baseline ' + fmt(ef.baseline_h_por_sp) + ' · ' + seta(ef.variacao_pct) + ' ' + sinal(ef.variacao_pct);
-    const k = kpi(rotulo, ef.h_por_sp == null ? '—' : fmt(ef.h_por_sp) + ' h/SP', sub, '#22d3ee',
+    const k = kpi(rotulo, ef.h_por_sp == null ? '—' : fmt(ef.h_por_sp) + ' h/SP', sub, Charts.cores.info,
       'Horas gastas por ponto dos itens de valor em Done, contra o baseline h/SP dos times. Estado de hoje.');
     if (ef.parcial) k.firstChild.appendChild(el('span', 'badge', 'parcial'));
     const mh = ef.multissprint ? ef.multissprint.horas : 0;
     if (ef.horas > 0 && mh / ef.horas * 100 > ef.aviso_multissprint_pct) {
       const av = el('div', 'kpi-sub', '⚠ ' + pctF(mh / ef.horas * 100) + ' das horas vêm de itens que passaram por mais de uma sprint.');
-      av.style.color = '#f59e0b';
+      av.style.color = 'var(--amber-text)';
       k.appendChild(av);
     }
     return kpiAcao(k, 'Detalhes', origem => abrirEfficiency(d, origem));
@@ -282,7 +282,7 @@
         const a = document.createElement('a');
         a.href = BASE + '/metricas/produtividade';
         a.textContent = 'Ver o histórico na tela Produtividade';
-        a.style.color = '#a5b4fc';
+        a.style.color = 'var(--link)';
         lk.appendChild(a);
         corpo.appendChild(lk);
       },
@@ -291,10 +291,10 @@
 
   // ── Fator de Carga: KPI e modal de detalhe ─────────────────────────────
   const FC_FAIXA = {
-    subutilizacao: ['possível subutilização ou margem elevada', '#38bdf8'],
-    recomendada:   ['faixa recomendada', '#10b981'],
-    atencao:       ['atenção a sobrecarga', '#f59e0b'],
-    acima:         ['demanda acima da capacidade líquida', '#f43f5e'],
+    subutilizacao: ['possível subutilização ou margem elevada', Charts.cores.lilac],
+    recomendada:   ['faixa recomendada', Charts.cores.positive],
+    atencao:       ['atenção a sobrecarga', Charts.cores.warn],
+    acima:         ['demanda acima da capacidade líquida', Charts.cores.attention],
   };
   const fcFaixaTxt = f => (FC_FAIXA[f] ? FC_FAIXA[f][0] : 'sem faixa');
   const fcPct = v => (v == null ? 'sem dados' : pctF(v));
@@ -303,9 +303,9 @@
     const fc = d.gadgets.fator_carga || {};
     const rotulo = 'Fator de Carga';
     if (fc.estado !== 'ok' || fc.fc_pct == null) {
-      return kpi(rotulo, '—', 'sem dados: ' + (fc.motivo || 'sem capacidade ou demanda calculável na seleção.'), '#38bdf8');
+      return kpi(rotulo, '—', 'sem dados: ' + (fc.motivo || 'sem capacidade ou demanda calculável na seleção.'), Charts.cores.lilac);
     }
-    const cor = FC_FAIXA[fc.faixa] ? FC_FAIXA[fc.faixa][1] : '#38bdf8';
+    const cor = FC_FAIXA[fc.faixa] ? FC_FAIXA[fc.faixa][1] : Charts.cores.lilac;
     const k = kpi(rotulo, pctF(fc.fc_pct), fcFaixaTxt(fc.faixa), cor,
       'Demanda (SPE × baseline h/SP) ÷ capacidade líquida do Painel. Pertença atual à sprint.');
     k.appendChild(el('div', 'kpi-sub', 'demanda ' + fmt(fc.demanda_h) + ' h ÷ capacidade líquida ' + fmt(fc.liquida_h) + ' h'));
@@ -313,7 +313,7 @@
     const sd = (fc.cobertura || {}).times_sem_dados || [];
     if (sd.length) {
       const av = el('div', 'kpi-sub', '⚠ ' + int(sd.length) + ' time(s) sem dados ficam fora do cálculo.');
-      av.style.color = '#f59e0b';
+      av.style.color = 'var(--amber-text)';
       k.appendChild(av);
     }
     return kpiAcao(k, 'Detalhes', origem => abrirFatorCarga(d, origem));
@@ -392,22 +392,22 @@
     const dl = d.gadgets.debt_load || {};
     const rotulo = 'Carga de Dívida';
     if (dl.estado !== 'ok' || dl.dl_pct == null) {
-      return kpi(rotulo, '—', 'sem dados: ' + (dl.motivo || 'sem capacidade ou dívida calculável na seleção.'), '#94a3b8');
+      return kpi(rotulo, '—', 'sem dados: ' + (dl.motivo || 'sem capacidade ou dívida calculável na seleção.'), Charts.cores.muted);
     }
-    const k = kpi(rotulo, pctF(dl.dl_pct), 'sem faixa definida', '#94a3b8',
+    const k = kpi(rotulo, pctF(dl.dl_pct), 'sem faixa definida', Charts.cores.muted,
       'SP de Débito Técnico e Suporte ÷ capacidade líquida em SP (horas líquidas ÷ baseline h/SP). Estado de hoje.');
     k.appendChild(el('div', 'kpi-sub', fmt(dl.sp_divida) + ' SP de dívida ÷ ' + fmt(dl.capacidade_sp) + ' SP de capacidade líquida'));
     if (dl.parcial) k.firstChild.appendChild(el('span', 'badge', 'parcial'));
     const sd = (dl.cobertura || {}).times_sem_dados || [];
     if (sd.length) {
       const av = el('div', 'kpi-sub', '⚠ ' + int(sd.length) + ' time(s) sem dados ficam fora do cálculo.');
-      av.style.color = '#f59e0b';
+      av.style.color = 'var(--amber-text)';
       k.appendChild(av);
     }
     const ss = (dl.diagnosticos || {}).itens_sem_sp || {};
     if (ss.itens > 0) {
       const av = el('div', 'kpi-sub', '⚠ ' + int(ss.itens) + ' item(ns) de dívida sem SP contam 0.');
-      av.style.color = '#f59e0b';
+      av.style.color = 'var(--amber-text)';
       k.appendChild(av);
     }
     return kpiAcao(k, 'Detalhes', origem => abrirDebtLoad(d, origem));
@@ -596,9 +596,9 @@
       return sec;
     }
     const grid = el('div', 'kpi-grid vg-kpi-grid');
-    grid.appendChild(kpi('Backlog', fmt(g.backlog_sp) + ' SP', int(g.itens.backlog) + ' itens', '#7c8aaa'));
+    grid.appendChild(kpi('Backlog', fmt(g.backlog_sp) + ' SP', int(g.itens.backlog) + ' itens', Charts.cores.muted));
     const kAnd = kpi('Em andamento', fmt(g.em_andamento_sp) + ' SP', int(g.itens.em_andamento) + ' itens',
-      '#6366f1', 'Inclui itens Concluído/Homologação/Pronto — prontos, ainda sem aceite; difere do filtro Jira 19364.');
+      Charts.cores.primary, 'Inclui itens Concluído/Homologação/Pronto — prontos, ainda sem aceite; difere do filtro Jira 19364.');
     const porStatus = g.em_andamento_por_status || {};
     if (Object.keys(porStatus).length) {
       kpiAcao(kAnd, 'Ver por status', origem => window.App.Modal.abrir({
@@ -611,16 +611,16 @@
       }));
     }
     grid.appendChild(kAnd);
-    grid.appendChild(kpi('Bloqueados', fmt(g.bloqueado_sp) + ' SP', int(g.itens.bloqueado) + ' itens', '#f43f5e'));
+    grid.appendChild(kpi('Bloqueados', fmt(g.bloqueado_sp) + ' SP', int(g.itens.bloqueado) + ' itens', Charts.cores.attention));
     grid.appendChild(kpi('Aceitos', fmt(g.aceitos_sp) + ' SP',
-      'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), '#10b981',
+      'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), Charts.cores.positive,
       'Fonte: ' + (g.aceitos_sp_origem === 'velocidade' ? 'Velocidade (= Entregues do Planejado x Realizado)' : 'cálculo local')));
     grid.appendChild(kpiEfficiency(d));
     grid.appendChild(kpiFatorCarga(d));
     grid.appendChild(kpiDebtLoad(d));
     const cf = g.cancelados_foco;
     const kCanc = kpi('Cancelados na PI', fmt(g.cancelados_pi.sp) + ' SP',
-      int(g.cancelados_pi.itens) + ' itens' + (cf ? ' · no foco: ' + fmt(cf.sp) + ' SP em ' + int(cf.itens) + ' itens' : ''), '#f97316');
+      int(g.cancelados_pi.itens) + ' itens' + (cf ? ' · no foco: ' + fmt(cf.sp) + ' SP em ' + int(cf.itens) + ' itens' : ''), Charts.cores.warnLow);
     const gc = d.gadgets.lista_cancelados;
     if (gc && gc.estado === 'ok') kpiAcao(kCanc, 'Ver itens', origem => abrirCancelados(d, gc, origem));
     grid.appendChild(kCanc);
@@ -784,7 +784,7 @@
         type: 'bar',
         data: {
           labels: tipos.map(t => t.tipo),
-          datasets: [{ label: 'Itens', data: tipos.map(t => t.itens), backgroundColor: '#6366f1', borderRadius: 4 }],
+          datasets: [{ label: 'Itens', data: tipos.map(t => t.itens), backgroundColor: Charts.cores.primary, borderRadius: 4 }],
         },
         options: {
           responsive: true, maintainAspectRatio: false, indexAxis: 'y',
@@ -793,7 +793,7 @@
             tooltip: { callbacks: { label: c => ' ' + int(c.raw) + ' itens · ' + fmt((tipos[c.dataIndex] || {}).sp) + ' SP' } },
           },
           scales: {
-            x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Itens' }, grid: { color: '#2e3349', borderDash: [4, 4] } },
+            x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Itens' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] } },
             y: { grid: { display: false } },
           },
         },
@@ -816,16 +816,16 @@
     const lista = d.gadgets.lista_sprint_anterior;
     const temLista = !!(lista && lista.estado === 'ok');
     const comLista = (k, filtro) => (temLista ? kpiAcao(k, 'Ver itens', o => abrirItensSprint(d, filtro, o)) : k);
-    grid.appendChild(comLista(kpi('Alocados', fmt(g.alocados_sp) + ' SP', 'passaram pela sprint', '#6366f1'), 'todos'));
+    grid.appendChild(comLista(kpi('Alocados', fmt(g.alocados_sp) + ' SP', 'passaram pela sprint', Charts.cores.primary), 'todos'));
     grid.appendChild(comLista(kpi('Aceitos na sprint', fmt(g.aceitos_sp) + ' SP',
-      'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), '#10b981'), 'aceitos'));
-    grid.appendChild(comLista(kpi('Não aceitos sem continuidade', fmt(g.nao_aceitos_sem_continuidade_sp) + ' SP', 'não seguiram para a próxima', '#f59e0b'), 'nao_aceitos'));
+      'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), Charts.cores.positive), 'aceitos'));
+    grid.appendChild(comLista(kpi('Não aceitos sem continuidade', fmt(g.nao_aceitos_sem_continuidade_sp) + ' SP', 'não seguiram para a próxima', Charts.cores.warn), 'nao_aceitos'));
     const tr = g.transbordo || {};
     if (tr.disponivel) {
       grid.appendChild(comLista(kpi('Transbordo', fmt(tr.sp) + ' SP',
-        int(tr.itens) + ' itens → ' + (tr.para_sprint || '—') + ' · não entregue: ' + fmt(tr.nao_entregue_sp) + ' SP', '#a78bfa'), 'transbordo'));
+        int(tr.itens) + ' itens → ' + (tr.para_sprint || '—') + ' · não entregue: ' + fmt(tr.nao_entregue_sp) + ' SP', Charts.cores.purple), 'transbordo'));
     } else {
-      const k = kpi('Transbordo', 'n/d', 'indisponível', '#a78bfa', tr.motivo || 'Transbordo indisponível para esta sprint.');
+      const k = kpi('Transbordo', 'n/d', 'indisponível', Charts.cores.purple, tr.motivo || 'Transbordo indisponível para esta sprint.');
       grid.appendChild(k);
     }
     sec.appendChild(grid);
@@ -868,8 +868,8 @@
       data: {
         labels: g.dias.map(x => x === 'inicio' ? 'Início' : diaMes(x)),
         datasets: [
-          { label: 'Ideal', data: g.ideal, borderColor: '#7c8aaa', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: 0 },
-          { label: 'Real', data: g.real, borderColor: '#22d3ee', backgroundColor: '#22d3ee', borderWidth: 2.5, pointRadius: 3, spanGaps: false, tension: 0 },
+          { label: 'Ideal', data: g.ideal, borderColor: Charts.cores.muted, borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: 0 },
+          { label: 'Real', data: g.real, borderColor: Charts.cores.info, backgroundColor: Charts.cores.info, borderWidth: 2.5, pointRadius: 3, spanGaps: false, tension: 0 },
         ],
       },
       options: {
@@ -877,7 +877,7 @@
         plugins: { legend: { display: true, position: 'bottom' }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.raw) + ' SP' } } },
         scales: {
           x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, autoSkip: false } },
-          y: { beginAtZero: true, title: { display: true, text: 'Story Points' }, grid: { color: '#2e3349', borderDash: [4, 4] } },
+          y: { beginAtZero: true, title: { display: true, text: 'Story Points' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] } },
         },
       },
     });
@@ -914,9 +914,9 @@
       data: {
         labels: g.dias.map(diaMes),
         datasets: [
-          { label: 'Pendente', data: g.pendente, borderColor: '#7c8aaa', backgroundColor: 'rgba(124,138,170,.35)', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
-          { label: 'Em andamento', data: g.em_andamento, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,.35)', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
-          { label: 'Concluído', data: g.concluido, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.35)', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
+          { label: 'Pendente', data: g.pendente, borderColor: Charts.cores.muted, backgroundColor: Charts.cores.muted + '59', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
+          { label: 'Em andamento', data: g.em_andamento, borderColor: Charts.cores.primary, backgroundColor: Charts.cores.primary + '59', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
+          { label: 'Concluído', data: g.concluido, borderColor: Charts.cores.positive, backgroundColor: Charts.cores.positive + '59', fill: true, borderWidth: 1.5, pointRadius: 0, tension: 0, stack: 'cfd' },
         ],
       },
       options: {
@@ -924,7 +924,7 @@
         plugins: { legend: { display: true, position: 'bottom' }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.raw) + ' SP' } } },
         scales: {
           x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, autoSkip: false } },
-          y: { beginAtZero: true, stacked: true, title: { display: true, text: 'Story Points' }, grid: { color: '#2e3349', borderDash: [4, 4] } },
+          y: { beginAtZero: true, stacked: true, title: { display: true, text: 'Story Points' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] } },
         },
       },
     });
@@ -953,13 +953,13 @@
       return k;
     };
     const et = (label, e, refEtapa, alvoKey) => comSinal(
-      kpi(label, e.dias == null ? '—' : fmt(e.dias) + ' d', int(e.n) + ' itens', '#6366f1'),
+      kpi(label, e.dias == null ? '—' : fmt(e.dias) + ' d', int(e.n) + ' itens', Charts.cores.primary),
       e.dias, refEtapa && refEtapa.dias, alvoKey);
     grid.appendChild(et('Desenvolvimento', g.desenvolvimento, jpRef && jpRef.desenvolvimento, 'desenvolvimento'));
     grid.appendChild(et('Homologação', g.homologacao, jpRef && jpRef.homologacao, 'homologacao'));
     grid.appendChild(et('Implantação', g.implantacao, jpRef && jpRef.implantacao, 'implantacao'));
     grid.appendChild(comSinal(
-      kpi('Lead time médio', g.lead_time_medio == null ? '—' : fmt(g.lead_time_medio) + ' d', int(g.itens) + ' itens', '#22d3ee'),
+      kpi('Lead time médio', g.lead_time_medio == null ? '—' : fmt(g.lead_time_medio) + ' d', int(g.itens) + ' itens', Charts.cores.info),
       g.lead_time_medio, jpRef && jpRef.lead_time_medio, 'lead_time'));
     card.appendChild(grid);
 
@@ -984,7 +984,7 @@
     const dest = el('div');
     dest.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px';
     const big = el('div', null, r.velocidade_ultimas_n == null ? '— SP' : fmt(r.velocidade_ultimas_n) + ' SP');
-    big.style.cssText = 'color:#d62728;font-size:1.6rem;font-weight:700';
+    big.style.cssText = 'color:var(--rose-text);font-size:1.6rem;font-weight:700';
     const n = r.n_sprints_na_media || 0;
     dest.append(big, el('div', 'kpi-sub', n > 0 ? 'velocidade das últimas ' + n + ' fechadas' : 'sem sprint fechada'));
     card.appendChild(dest);
@@ -1000,7 +1000,7 @@
     const a = document.createElement('a');
     a.href = BASE + '/metricas/velocidade';
     a.textContent = 'Ver a tela de Velocidade completa';
-    a.style.color = '#a5b4fc';
+    a.style.color = 'var(--link)';
     linkP.appendChild(a);
     card.appendChild(linkP);
 
@@ -1026,8 +1026,8 @@
         labels: g.serie.map(s => s.sprint),
         datasets: [{
           label: 'Concluído', data: g.serie.map(s => s.concluido),
-          backgroundColor: g.serie.map(s => s.status === 'em_andamento' ? 'rgba(44,160,44,.45)' : '#2ca02c'),
-          borderColor: '#2ca02c', borderWidth: g.serie.map(s => s.status === 'em_andamento' ? 1.5 : 0),
+          backgroundColor: g.serie.map(s => s.status === 'em_andamento' ? Charts.cores.positive + '73' : Charts.cores.positive),
+          borderColor: Charts.cores.positive, borderWidth: g.serie.map(s => s.status === 'em_andamento' ? 1.5 : 0),
           borderRadius: 4,
         }],
       },
@@ -1040,7 +1040,7 @@
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Concluído: ' + fmt(c.raw) + ' SP' } } },
         scales: {
           x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, autoSkip: false } },
-          y: { beginAtZero: true, title: { display: true, text: 'Story Points' }, grid: { color: '#2e3349', borderDash: [4, 4] } },
+          y: { beginAtZero: true, title: { display: true, text: 'Story Points' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] } },
         },
       },
     });
@@ -1175,7 +1175,7 @@
         },
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + fmt(c.raw) + ' dias' } } },
         scales: {
-          x: { beginAtZero: true, title: { display: true, text: 'Dias úteis' }, grid: { color: '#2e3349', borderDash: [4, 4] } },
+          x: { beginAtZero: true, title: { display: true, text: 'Dias úteis' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] } },
           y: { grid: { display: false } },
         },
       },

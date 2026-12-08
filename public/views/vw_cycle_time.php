@@ -33,7 +33,7 @@
   const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
   const f1 = v => (v == null ? '—' : nf1.format(v));
-  const COR_ALERTA = '#fbbf24';   // âmbar: sempre acompanhado de ⚠ + texto
+  const COR_ALERTA = Charts.cores.warn;   // âmbar: sempre acompanhado de ⚠ + texto
   // Resumo da implantação (entregues x concluídas x pendentes) de uma linha de dados
   const resumoDe = l => (l && l.implantacao_resumo) || { entregues: 0, concluidas: 0, pendentes_producao: 0, sem_fim_outros: 0, pct_concluidas: null };
   const textoPendentes = r => r.pendentes_producao + ' pendentes de produção: contados como entregues, mas ainda sem implantação concluída';
@@ -41,11 +41,11 @@
 
   // Etapas na ordem de empilhamento (a primeira fica na base da coluna)
   const ETAPAS = [
-    { k: 'desenvolvimento', nome: 'Desenvolvimento', cor: '#9333ea', txt: '#ffffff' },
-    { k: 'homologacao',     nome: 'Homologação',     cor: '#a9b8e8', txt: '#1e293b' },
-    { k: 'implantacao',     nome: 'Implantação',     cor: '#d5ddf2', txt: '#1e293b' },
+    { k: 'desenvolvimento', nome: 'Desenvolvimento', cor: Charts.cores.purple, txt: Charts.cores.surface },
+    { k: 'homologacao',     nome: 'Homologação',     cor: Charts.cores.lilac, txt: Charts.cores.text },
+    { k: 'implantacao',     nome: 'Implantação',     cor: Charts.palette[7], txt: Charts.cores.text },
   ];
-  const COR_MEDIA = '#fbbf24';
+  const COR_MEDIA = Charts.cores.warn;
 
   function mensagem(tipo, titulo, texto) {
     root.textContent = '';
@@ -140,11 +140,11 @@
     ETAPAS.forEach(e => { const c = t[e.k].contribuicao; if (c != null && (top === null || c > top.c)) top = { nome: e.nome, c }; });
     const cards = [
       { ajuda: () => window.App.Legenda.botao('lt_medio', MET, { rotulo: 'Lead time médio', mini: true }), label: 'Lead time médio', val: t.lead_time_medio == null ? '—' : f1(t.lead_time_medio) + ' d',
-        sub: 'dias úteis · Dev + Hom + Impl por item', ac: '#9333ea' },
+        sub: 'dias úteis · Dev + Hom + Impl por item', ac: Charts.cores.purple },
       { ajuda: () => window.App.Legenda.botao('lt_itens', MET, { rotulo: 'Itens considerados', mini: true }), label: 'Itens considerados', val: nf0.format(t.itens),
-        sub: 'valor entregue na janela' + (t.itens_sem_etapa ? ' · ' + t.itens_sem_etapa + ' sem etapa (fora da média)' : ''), ac: '#8f9bff' },
+        sub: 'valor entregue na janela' + (t.itens_sem_etapa ? ' · ' + t.itens_sem_etapa + ' sem etapa (fora da média)' : ''), ac: Charts.cores.lilac },
       { ajuda: () => window.App.Legenda.botao('lt_etapa', MET, { rotulo: 'Etapa que mais pesa', mini: true }), label: 'Etapa que mais pesa', val: top ? top.nome : '—',
-        sub: top && t.lead_time_medio ? f1(top.c) + ' d de ' + f1(t.lead_time_medio) + ' d (' + nf0.format(top.c / t.lead_time_medio * 100) + '%)' : 'sem dados', ac: '#a9b8e8' },
+        sub: top && t.lead_time_medio ? f1(top.c) + ' d de ' + f1(t.lead_time_medio) + ' d (' + nf0.format(top.c / t.lead_time_medio * 100) + '%)' : 'sem dados', ac: Charts.cores.lilac },
     ];
     // Entregues sem implantação concluída (sinalização; não altera o lead time)
     const rs = resumoDe(t);
@@ -154,7 +154,7 @@
       label: '⚠ Entregues sem implantação concluída',
       val: nf0.format(semImpl) + ' de ' + nf0.format(rs.entregues) + (rs.pct_concluidas == null ? '' : ' (' + nf0.format(100 - rs.pct_concluidas) + '%)'),
       sub: rs.pendentes_producao + ' pendentes de produção · ' + rs.sem_fim_outros + ' em outros status · contados como entregues',
-      ac: semImpl > 0 ? COR_ALERTA : '#10b981', title: textoPendentes(rs),
+      ac: semImpl > 0 ? COR_ALERTA : Charts.cores.positive, title: textoPendentes(rs),
       lista: d.pendentes_implantacao && d.pendentes_implantacao.total > 0 ? d.pendentes_implantacao : null,
       resumo: rs,
     });
@@ -237,7 +237,7 @@
     const datasets = ETAPAS.map(s => ({
       label: s.nome, backgroundColor: s.cor, barPercentage: 0.62, categoryPercentage: 0.9,
       borderWidth: c => (cols[c.dataIndex] && cols[c.dataIndex].media ? 2 : 1),
-      borderColor: c => (cols[c.dataIndex] && cols[c.dataIndex].media ? COR_MEDIA : '#1a1d27'),
+      borderColor: c => (cols[c.dataIndex] && cols[c.dataIndex].media ? COR_MEDIA : Charts.cores.surface),
       data: cols.map(c => c.linha[s.k].contribuicao || 0),
     }));
 
@@ -248,7 +248,7 @@
         const { ctx, chartArea, scales } = chart;
         const w = chartArea.width / cols.length;
         ctx.save();
-        ctx.fillStyle = 'rgba(251,191,36,.07)';
+        ctx.fillStyle = Charts.cores.warn + '33';
         cols.forEach((c, i) => { if (c.media) ctx.fillRect(scales.x.getPixelForValue(i) - w / 2, chartArea.top, w, chartArea.height); });
         ctx.restore();
       },
@@ -272,9 +272,9 @@
           const tot = c.linha.lead_time_medio;
           ctx.font = '700 14px Segoe UI, sans-serif';
           if (tot == null) {
-            ctx.fillStyle = '#7c8aaa'; ctx.fillText('sem itens', x, scales.y.getPixelForValue(0) - 12);
+            ctx.fillStyle = Charts.cores.muted; ctx.fillText('sem itens', x, scales.y.getPixelForValue(0) - 12);
           } else {
-            ctx.fillStyle = c.media ? COR_MEDIA : '#e2e8f0';
+            ctx.fillStyle = c.media ? Charts.cores.warnText : Charts.cores.text;
             ctx.fillText(nf1.format(tot), x, scales.y.getPixelForValue(tot) - 11);
           }
         });
@@ -311,8 +311,8 @@
           },
         },
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 12 }, maxRotation: 0, autoSkip: false } },
-          y: { stacked: true, beginAtZero: true, grace: '8%', title: { display: true, text: 'dias úteis' }, grid: { color: '#22263a' } },
+          x: { stacked: true, grid: { display: false }, ticks: { color: Charts.cores.text, font: { size: 12 }, maxRotation: 0, autoSkip: false } },
+          y: { stacked: true, beginAtZero: true, grace: '8%', title: { display: true, text: 'dias úteis' }, grid: { color: Charts.cores.grid } },
         },
       },
       plugins: [plugin],
@@ -378,7 +378,7 @@
       const td = el('td', 'num', rs.concluidas + ' de ' + rs.entregues);
       if (rs.pendentes_producao > 0) {
         const aviso = el('span', null, ' ⚠ ' + rs.pendentes_producao + ' pend.');
-        aviso.style.cssText = 'color:' + COR_ALERTA + ';font-weight:700;white-space:nowrap';
+        aviso.style.cssText = 'color:var(--amber-text);font-weight:700;white-space:nowrap';
         td.appendChild(aviso);
         td.title = textoPendentes(rs);
       }

@@ -36,13 +36,13 @@
   // Séries do widget. 'ord' = posição na legenda/tooltip; os datasets do Chart.js
   // seguem a ordem de desenho (barras e depois a linha).
   const SERIES = [
-    { k: 'escopo_inicial',  nome: 'Escopo Inicial',     cor: '#1f77b4' },
-    { k: 'escopo_final',    nome: 'Escopo Final',       cor: '#ff7f0e' },
-    { k: 'concluido',       nome: 'Concluído',          cor: '#2ca02c' },
-    { k: 'velocidade_media', nome: 'Velocidade Média',  cor: '#d62728', linha: true },
-    { k: 'mudanca_escopo',  nome: 'Mudança de Escopo',  cor: '#9467bd' },
-    { k: 'adicionado',      nome: 'Adicionado',         cor: '#e377c2' },
-    { k: 'removido',        nome: 'Removido',           cor: '#7f7f7f' },
+    { k: 'escopo_inicial',  nome: 'Escopo Inicial',     cor: Charts.cores.primary },
+    { k: 'escopo_final',    nome: 'Escopo Final',       cor: Charts.cores.warnLow },
+    { k: 'concluido',       nome: 'Concluído',          cor: Charts.cores.positive },
+    { k: 'velocidade_media', nome: 'Velocidade Média',  cor: Charts.cores.attention, linha: true },
+    { k: 'mudanca_escopo',  nome: 'Mudança de Escopo',  cor: Charts.cores.purple },
+    { k: 'adicionado',      nome: 'Adicionado',         cor: Charts.cores.lilac },
+    { k: 'removido',        nome: 'Removido',           cor: Charts.cores.muted },
   ];
 
   function mensagem(tipo, titulo, texto) {
@@ -124,7 +124,7 @@
     const dest = el('div');
     dest.style.textAlign = 'right';
     const big = el('div', null, r.velocidade_ultimas_n == null ? '— SPs' : fmt(r.velocidade_ultimas_n) + ' SPs');
-    big.style.cssText = 'color:#d62728;font-size:2rem;font-weight:700;line-height:1.1';
+    big.style.cssText = 'color:var(--rose-text);font-size:2rem;font-weight:700;line-height:1.1';
     big.id = 'vel-destaque';
     const n = r.n_sprints_na_media || 0;
     const sub = el('div', 'kpi-sub', n > 0
@@ -193,7 +193,7 @@
           tooltip: {
             itemSort: (a, b) => ordemTip.indexOf(a.dataset.label) - ordemTip.indexOf(b.dataset.label),
             filter: it => it.raw != null,
-            titleColor: '#e2e8f0',
+            titleColor: Charts.cores.text,
             callbacks: {
               title: items => (items.length ? items[0].label : ''),
               label: ctx => ' ' + ctx.dataset.label + ': ' + fmt(ctx.raw),
@@ -202,7 +202,7 @@
         },
         scales: {
           x: { title: { display: true, text: 'Sprints' }, grid: { display: false }, ticks: { maxRotation: 45, minRotation: 45, autoSkip: false } },
-          y: { title: { display: true, text: 'Story Points' }, grid: { color: '#2e3349', borderDash: [4, 4] }, ticks: { precision: 0 } },
+          y: { title: { display: true, text: 'Story Points' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] }, ticks: { precision: 0 } },
         },
       },
     });
@@ -312,7 +312,7 @@
     card.appendChild(wrap);
     const leg = el('div', 'prev-legenda');
     leg.style.justifyContent = 'center';
-    [['Story Points estimados', '#1f77b4'], ['Story Points entregues', '#2ca02c']].forEach(([n, c]) => {
+    [['Story Points estimados', Charts.cores.primary], ['Story Points entregues', Charts.cores.positive]].forEach(([n, c]) => {
       const sp = el('span'); const i = el('i'); i.style.background = c; sp.append(i, n); leg.appendChild(sp);
     });
     card.appendChild(leg);
@@ -321,8 +321,8 @@
       data: {
         labels: pt.map(t => t.time),
         datasets: [
-          { label: 'Story Points estimados', data: pt.map(t => t.escopo_inicial), backgroundColor: '#1f77b4' },
-          { label: 'Story Points entregues', data: pt.map(t => t.concluido), backgroundColor: '#2ca02c' },
+          { label: 'Story Points estimados', data: pt.map(t => t.escopo_inicial), backgroundColor: Charts.cores.primary },
+          { label: 'Story Points entregues', data: pt.map(t => t.concluido), backgroundColor: Charts.cores.positive },
         ],
       },
       options: {
@@ -330,7 +330,7 @@
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.raw) } } },
         scales: {
           x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 0, autoSkip: false } },
-          y: { title: { display: true, text: 'Story Points' }, grid: { color: '#2e3349', borderDash: [4, 4] }, ticks: { precision: 0 } },
+          y: { title: { display: true, text: 'Story Points' }, grid: { color: Charts.cores.grid, borderDash: [4, 4] }, ticks: { precision: 0 } },
         },
       },
     });
