@@ -33,6 +33,7 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <title><?= htmlspecialchars($pageTitle) ?> · Métricas Ágeis · Jeito Cogna Ágil</title>
   <link rel="icon" type="image/png" href="<?= $base ?>/assets/img/favicon-cogna.png" />
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/favicon-cogna.jpeg" />
+  <script>try{if(localStorage.getItem("sidebarCollapsed")==="1")document.documentElement.classList.add("sb-collapsed");}catch(e){}</script>
   <link rel="stylesheet" href="<?= $base ?>/assets/css/app.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/app.css') ?>" />
   <!-- Base URL + libs + núcleo JS carregados ANTES do conteúdo, para que os
        scripts inline das views já encontrem window.App e window.Charts. -->
@@ -59,26 +60,27 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
 </head>
 <body>
 <div class="layout">
+  <button type="button" class="sb-toggle" id="sb-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"></button>
 
   <!-- ── Sidebar / Menu ── -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
       <img class="brand-logo" src="<?= $base ?>/assets/img/logo-cogna.jpeg" alt="Cogna · Métricas Ágeis" width="1600" height="640" />
     </div>
     <ul class="nav">
       <?php foreach ($menuMain as $sec): $url = $sec === 'overview' ? "$base/" : "$base/metricas/$sec"; ?>
         <li>
-          <a href="<?= $url ?>" class="<?= $activeSection === $sec ? 'active' : '' ?>">
+          <a href="<?= $url ?>" class="<?= $activeSection === $sec ? 'active' : '' ?>" title="<?= htmlspecialchars($sections[$sec][1]) ?>">
             <span class="ico"><?= $icons[$sec] ?? '•' ?></span>
-            <?= htmlspecialchars($sections[$sec][1]) ?>
+            <span class="lbl"><?= htmlspecialchars($sections[$sec][1]) ?></span>
           </a>
         </li>
       <?php endforeach; ?>
       <li class="divider"></li>
       <li>
-        <a href="<?= $base ?>/painel" class="<?= $activeSection === 'painel' ? 'active' : '' ?>">
+        <a href="<?= $base ?>/painel" class="<?= $activeSection === 'painel' ? 'active' : '' ?>" title="<?= htmlspecialchars($sections['painel'][1]) ?>">
           <span class="ico"><?= $icons['painel'] ?></span>
-          <?= htmlspecialchars($sections['painel'][1]) ?>
+          <span class="lbl"><?= htmlspecialchars($sections['painel'][1]) ?></span>
         </a>
       </li>
     </ul>
@@ -121,5 +123,6 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   </main>
 
 </div>
+<script src="<?= $base ?>/assets/js/sidebar.js?v=<?= (int) @filemtime(__DIR__ . '/../assets/js/sidebar.js') ?>"></script>
 </body>
 </html>
