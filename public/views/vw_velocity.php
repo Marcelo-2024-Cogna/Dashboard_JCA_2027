@@ -229,15 +229,14 @@
 
   // Sinalizador B1: classifica concluido/escopo_final e aplica nas células dadas.
   // O title existente da célula é preservado (a dica é concatenada).
-  function sinalizar(tds, concluido, escopoFinal, emAndamento) {
+  function sinalizar(tds, concluido, escopoFinal, emAndamento, unidade) {
     const r = window.App.Sinal.classificar('velocidade', concluido, escopoFinal, { emAndamento: !!emAndamento });
-    const atencao = ((window.SINAIS || {}).velocidade || {}).atencao_pct;
     const dica = emAndamento ? 'sprint em andamento: ainda sem avaliação'
-      : (r.nivel === 'vermelho' ? 'Abaixo do esperado: concluiu menos de ' + atencao + '% do escopo final (' + r.motivo + ')'
+      : (r.nivel === 'vermelho' ? 'Abaixo do esperado: entregou menos do que o planejado para ' + (unidade === 'time' ? 'o time' : 'a sprint') + '.'
         : (r.nivel === 'neutro' ? 'sem avaliação: ' + r.motivo : r.motivo));
     tds.forEach(td => {
       const atual = td.title;
-      window.App.Sinal.aplicar(td, r.nivel, atual ? atual + ' · ' + dica : dica);
+      window.App.Sinal.aplicar(td, r.nivel, (atual && r.nivel !== 'vermelho') ? atual + ' · ' + dica : dica);
     });
   }
   function legendaSinal(card) {
@@ -349,7 +348,7 @@
       tr.appendChild(el('td', 'num', fmt(x.escopo_inicial)));
       tr.appendChild(el('td', 'num', fmt(x.escopo_final)));
       const tdE = el('td', 'num', fmt(x.concluido));
-      sinalizar([tdE], x.concluido, x.escopo_final, false);
+      sinalizar([tdE], x.concluido, x.escopo_final, false, 'time');
       tr.appendChild(tdE);
       tr.appendChild(el('td', 'num', fmtD(Math.round((x.concluido - x.escopo_inicial) * 100) / 100)));
     };
