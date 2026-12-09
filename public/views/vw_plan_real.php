@@ -43,10 +43,10 @@
     ['entregues',       'Entregues'],
   ];
   const SEGS = [
-    { k: 'sustentacao',     nome: 'Sustentação',                 cor: Charts.cores.muted, txt: Charts.cores.surface },
-    { k: 'valor_sem_epico', nome: 'Entrega de Valor (sem épico)', cor: Charts.cores.purple, txt: Charts.cores.warn },
+    { k: 'sustentacao',     nome: 'Sustentação',                 cor: Charts.cores.mutedText, txt: Charts.cores.surface },
+    { k: 'valor_sem_epico', nome: 'Entrega de Valor (sem épico)', cor: Charts.cores.purple, txt: Charts.cores.surface },
     { k: 'valor_com_epico', nome: 'Entrega de Valor (com épico)', cor: Charts.cores.primary, txt: Charts.cores.surface },
-    { k: 'capacidade',      nome: 'Capacidade',                  cor: Charts.cores.info, txt: Charts.cores.surface },
+    { k: 'capacidade',      nome: 'Capacidade',                  cor: Charts.cores.infoText, txt: Charts.cores.surface },
   ];
 
   function mensagem(tipo, titulo, texto) {

@@ -27,11 +27,13 @@
     warnText:  '#8A6A00',
     positiveText: '#276749',
     attentionText: '#C53030',
+    mutedText: '#5F6B7F',   // texto/rotulo pequeno (5,39:1 sobre branco)
+    infoText:  '#2B6CB0',   // fundo de barra com texto branco (5,42:1)
   };
 
   // Defaults globais do Chart.js
   if (window.Chart) {
-    Chart.defaults.color       = cores.muted;
+    Chart.defaults.color       = cores.mutedText;
     Chart.defaults.borderColor = cores.grid;
     Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
     Chart.defaults.font.size   = 12;

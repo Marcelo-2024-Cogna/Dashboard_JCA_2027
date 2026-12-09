@@ -258,7 +258,7 @@
             const v = ds.data[i];
             ctx.font = '700 11.5px Segoe UI, sans-serif';
             if (v == null) {      // sem dados: "—", nunca 0
-              ctx.fillStyle = Charts.cores.muted; ctx.fillText('—', bar.x, scales.y.getPixelForValue(0) - 6);
+              ctx.fillStyle = Charts.cores.mutedText; ctx.fillText('—', bar.x, scales.y.getPixelForValue(0) - 6);
             } else {
               ctx.fillStyle = Charts.cores.text; ctx.fillText(nf2.format(v), bar.x, bar.y - 6);
             }

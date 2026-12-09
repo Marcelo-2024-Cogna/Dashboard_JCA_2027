@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * vw_painel.php — Painel de Controle (parametrização)
  * ─────────────────────────────────────────────────────
@@ -12,7 +12,7 @@
 <!-- ══ MÓDULO 1 — Motor de Extração Jira (único funcional) ══════════════ -->
 <div class="stitle">Motor de Extração Jira</div>
 <div class="ccard">
-  <p style="font-size:.82rem; color:var(--muted); margin-bottom:14px">
+  <p style="font-size:.82rem; color:var(--muted-text); margin-bottom:14px">
     Agende uma extração do Jira por jornada, PI, sprint e time — e acompanhe a fila de execuções.
   </p>
   <button type="button" class="btn btn-primary" id="btn-extrair" aria-haspopup="dialog" title="Agendar uma extração do Jira por jornada, PI, sprint e time (e acompanhar a fila)">⬇ Extrair do Jira</button>
@@ -113,19 +113,19 @@
 <div class="stitle" style="margin-top:24px">Motor de Importação</div>
 <div class="ccard vg-placeholder">
   <h3>Motor de Importação — em breve</h3>
-  <p style="font-size:.82rem; color:var(--muted)">Velocidade, Baseline e Calendários. Módulo em construção.</p>
+  <p style="font-size:.82rem; color:var(--muted-text)">Velocidade, Baseline e Calendários. Módulo em construção.</p>
 </div>
 
 <div class="stitle" style="margin-top:24px">Motor de Configurações de Exceções</div>
 <div class="ccard vg-placeholder">
   <h3>Configurações de Exceções — em breve</h3>
-  <p style="font-size:.82rem; color:var(--muted)">Regras de exceção para o cálculo de métricas. Módulo em construção.</p>
+  <p style="font-size:.82rem; color:var(--muted-text)">Regras de exceção para o cálculo de métricas. Módulo em construção.</p>
 </div>
 
 <div class="stitle" style="margin-top:24px">Configurações de PI e Times</div>
 <div class="ccard vg-placeholder">
   <h3>Configurações de PI e Times — em breve</h3>
-  <p style="font-size:.82rem; color:var(--muted)">Parametrização avançada de PIs e times. Módulo em construção.</p>
+  <p style="font-size:.82rem; color:var(--muted-text)">Parametrização avançada de PIs e times. Módulo em construção.</p>
 </div>
 
 <!-- ══ BLOCO 1 — Parâmetros da PI ═══════════════════════════════════════ -->
@@ -137,28 +137,28 @@
       <input type="text" id="pi-current" placeholder="4/26" />
     </div>
     <div class="field">
-      <label>Sprint de fechamento <span style="color:var(--muted)">(opcional)</span></label>
+      <label>Sprint de fechamento <span style="color:var(--muted-text)">(opcional)</span></label>
       <input type="text" id="pi-closing" placeholder="26.4.5" />
     </div>
     <div class="field" style="grid-column: span 2">
-      <label>Sprints da PI <span style="color:var(--muted)">(separadas por vírgula)</span></label>
+      <label>Sprints da PI <span style="color:var(--muted-text)">(separadas por vírgula)</span></label>
       <input type="text" id="pi-sprints" placeholder="26.4.1, 26.4.2, ..." />
     </div>
     <div class="field" style="grid-column: 1 / -1">
-      <label>Projetos / Times incluídos <span style="color:var(--muted)">(IDs Jira, separados por vírgula)</span></label>
+      <label>Projetos / Times incluídos <span style="color:var(--muted-text)">(IDs Jira, separados por vírgula)</span></label>
       <input type="text" id="pi-projects" placeholder="APAP, SGGU, ..." />
     </div>
   </div>
   <div style="margin-top:14px; display:flex; gap:10px">
     <button class="btn btn-primary" id="btn-save-pi">Salvar Parâmetros da PI</button>
-    <span id="pi-saved-tag" style="font-size:.75rem; color:var(--muted); align-self:center"></span>
+    <span id="pi-saved-tag" style="font-size:.75rem; color:var(--muted-text); align-self:center"></span>
   </div>
 </div>
 
 <!-- ══ BLOCO 2 — Capacidade por time ═══════════════════════════════════ -->
 <div class="stitle" style="margin-top:24px">Capacidade por Time</div>
 <div class="ccard">
-  <p style="font-size:.78rem; color:var(--muted); margin-bottom:14px">
+  <p style="font-size:.78rem; color:var(--muted-text); margin-bottom:14px">
     Dias úteis vêm do calendário da sprint selecionada. A capacidade é
     calculada ao vivo: <code>(dias úteis × horas/dev × nº devs) ÷ produtividade</code>.
   </p>
@@ -167,7 +167,7 @@
     <label>Sprint de referência (dias úteis)
       <select id="cap-sprint"></select>
     </label>
-    <span id="cap-dias-info" style="font-size:.75rem;color:var(--muted);align-self:end"></span>
+    <span id="cap-dias-info" style="font-size:.75rem;color:var(--muted-text);align-self:end"></span>
   </div>
 
   <div class="twrap">
@@ -190,7 +190,7 @@
 
   <div style="margin-top:14px; display:flex; gap:10px">
     <button class="btn btn-primary" id="btn-save-cap">Salvar Capacidade</button>
-    <span id="cap-saved-tag" style="font-size:.75rem; color:var(--muted); align-self:center"></span>
+    <span id="cap-saved-tag" style="font-size:.75rem; color:var(--muted-text); align-self:center"></span>
   </div>
 </div>
 
@@ -256,7 +256,7 @@
     const teams = cap.teams || {};
     const ids = Object.keys(teams).sort();
     if (!ids.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);padding:14px">Nenhum time configurado.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted-text);padding:14px">Nenhum time configurado.</td></tr>';
       return;
     }
     tbody.innerHTML = ids.map(id => {
@@ -267,7 +267,7 @@
         <td><input type="number" step="0.5" min="0" class="cap-in" data-f="productive_hours" value="${t.productive_hours ?? ''}" style="width:80px"></td>
         <td><input type="number" step="0.1" min="0" class="cap-in" data-f="productivity" value="${t.productivity ?? ''}" style="width:90px"></td>
         <td class="cap-dias" style="text-align:center">—</td>
-        <td class="cap-result" style="font-weight:700;color:var(--cyan)">—</td>
+        <td class="cap-result" style="font-weight:700;color:var(--info-text)">—</td>
       </tr>`;
     }).join('');
 

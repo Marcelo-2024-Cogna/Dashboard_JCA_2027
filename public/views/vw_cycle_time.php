@@ -272,7 +272,7 @@
           const tot = c.linha.lead_time_medio;
           ctx.font = '700 14px Segoe UI, sans-serif';
           if (tot == null) {
-            ctx.fillStyle = Charts.cores.muted; ctx.fillText('sem itens', x, scales.y.getPixelForValue(0) - 12);
+            ctx.fillStyle = Charts.cores.mutedText; ctx.fillText('sem itens', x, scales.y.getPixelForValue(0) - 12);
           } else {
             ctx.fillStyle = c.media ? Charts.cores.warnText : Charts.cores.text;
             ctx.fillText(nf1.format(tot), x, scales.y.getPixelForValue(tot) - 11);
