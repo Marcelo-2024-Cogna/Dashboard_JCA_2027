@@ -65,7 +65,8 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <!-- ── Sidebar / Menu ── -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <img class="brand-logo" src="<?= $base ?>/assets/img/logo-cogna.jpeg" alt="Cogna · Métricas Ágeis" width="1600" height="640" />
+      <img class="brand-logo brand-logo-full" src="<?= $base ?>/assets/img/logo-cogna.jpeg" alt="Cogna · Métricas Ágeis" width="1600" height="640" />
+      <img class="brand-logo brand-logo-mini" src="<?= $base ?>/assets/img/favicon-cogna.png" alt="Cogna" width="1024" height="1024" />
     </div>
     <ul class="nav">
       <?php foreach ($menuMain as $sec): $url = $sec === 'overview' ? "$base/" : "$base/metricas/$sec"; ?>
