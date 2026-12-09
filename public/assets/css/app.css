@@ -135,6 +135,7 @@ body {
   font-weight: 600;
 }
 .nav a .ico { width: 18px; text-align: center; opacity: .9; }
+.ico-gauge { vertical-align: -3px; }
 .nav .divider { height: 1px; background: var(--border); margin: 12px 20px; }
 
 /* ── Sidebar recolhível (só ícones) ── */
@@ -161,6 +162,7 @@ body {
 .sb-collapsed .nav a { justify-content: center; padding: 10px 0; gap: 0; }
 .sb-collapsed .nav a .lbl { display: none; }
 .sb-collapsed .nav a .ico { width: auto; font-size: 1.1rem; }
+.sb-collapsed .ico-gauge { width: 19px; height: 19px; vertical-align: -4px; }
 .sb-collapsed .nav .divider { margin: 12px 14px; }
 @media (max-width: 1000px) { .sb-toggle { display: none; } }
 

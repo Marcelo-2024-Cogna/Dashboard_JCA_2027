@@ -19,7 +19,13 @@ $icons = [
     'plan-real'     => '🎯',
     'produtividade' => '📈',
     'epicos'        => '🗂',
-    'sustentacao'   => '🧭',
+    'sustentacao'   => '<svg class="ico-gauge" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+        . '<path d="M12 4a8 8 0 0 0-6.93 12h2.3A6 6 0 0 1 12 6a6 6 0 0 1 5.2 3h-2.33l3.2 3.2 3.2-3.2h-2.34A8 8 0 0 0 12 4Z" fill="#e03131"/>'
+        . '<path d="M12 6a6 6 0 0 1 3.46 1.09L13.1 9.45A2.98 2.98 0 0 0 12 9a3 3 0 0 0-2.6 1.5l-2.07-1.2A6 6 0 0 1 12 6Z" fill="#f08c00"/>'
+        . '<path d="M9.4 10.5a3 3 0 0 0-.4 3.5l-2.07 1.2a6 6 0 0 1 .37-6.9l2.1 1.2Z" fill="#2f9e44"/>'
+        . '<circle cx="12" cy="18" r="1.6" fill="#495057"/>'
+        . '<line x1="12" y1="18" x2="15.2" y2="12.3" stroke="#495057" stroke-width="1.6" stroke-linecap="round"/>'
+        . '</svg>',
     'painel'        => '⚙',
 ];
 // Ordem do menu (painel separado por divisória)
