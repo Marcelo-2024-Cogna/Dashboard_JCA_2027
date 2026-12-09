@@ -151,7 +151,7 @@
     const semImpl = rs.entregues - rs.concluidas;
     cards.push({
       ajuda: () => window.App.Legenda.botao('lt_sem_implantacao', MET, { rotulo: 'Entregues sem implantação concluída' }),
-      label: '⚠ Entregues sem implantação concluída',
+      label: '⚠ Entregue sem Implantação',
       val: nf0.format(semImpl) + ' de ' + nf0.format(rs.entregues) + (rs.pct_concluidas == null ? '' : ' (' + nf0.format(100 - rs.pct_concluidas) + '%)'),
       sub: rs.pendentes_producao + ' pendentes de produção · ' + rs.sem_fim_outros + ' em outros status · contados como entregues',
       ac: semImpl > 0 ? COR_ALERTA : Charts.cores.positive, title: textoPendentes(rs),

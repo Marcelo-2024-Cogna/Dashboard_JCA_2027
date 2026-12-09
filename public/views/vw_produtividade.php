@@ -403,7 +403,7 @@
 
   function rodape(d) {
     const ref = piRef(d);
-    const box = el('details', 'pr-diag'); box.style.marginTop = '18px'; box.open = true;
+    const box = el('details', 'pr-diag'); box.style.marginTop = '18px'; box.open = false;
     box.appendChild(el('summary', null, 'Como ler este gráfico'));
     const ul = el('ul');
     [
