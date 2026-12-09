@@ -62,10 +62,10 @@
     const op = (rotulo, mini) => Object.assign({ rotulo, mini }, x);
     const lbl = document.querySelectorAll('#su-kpis .kpi-label');
     const noKpi = (n, btn) => { if (lbl[n]) { lbl[n].appendChild(document.createTextNode(' ')); lbl[n].appendChild(btn); } };
-    noKpi(0, window.App.Legenda.botao('su_itens', MET, op('Itens de Sustentação', true)));
-    noKpi(1, window.App.Legenda.botao('su_horas_sust', MET, op('Horas em Sustentação', true)));
-    noKpi(2, window.App.Legenda.botao('su_pct', MET, op('% do Esforço Total', true)));
-    noKpi(3, window.App.Legenda.botao('su_horas_valor', MET, op('Horas em Valor', true)));
+    noKpi(0, window.App.Legenda.botao('su_itens', MET, op('Itens de Sustentação', false)));
+    noKpi(1, window.App.Legenda.botao('su_horas_sust', MET, op('Horas em Sustentação', false)));
+    noKpi(2, window.App.Legenda.botao('su_pct', MET, op('% do Esforço Total', false)));
+    noKpi(3, window.App.Legenda.botao('su_horas_valor', MET, op('Horas em Valor', false)));
     const tit = id => { const c = document.getElementById(id); return c && c.closest('.ccard') ? c.closest('.ccard').querySelector('h3') : null; };
     const hHoras = tit('su-horas'), hTipos = tit('su-tipos'), hPct = tit('su-pct');
     if (hHoras) { hHoras.appendChild(document.createTextNode(' ')); hHoras.appendChild(window.App.Legenda.botao('su_grafico_horas', MET, op('Horas: Valor vs Sustentação', false))); }

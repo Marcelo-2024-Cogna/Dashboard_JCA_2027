@@ -113,12 +113,12 @@
     const fx = faixa(t.previsibilidade_pct, meta);
     const tr = t.transbordo || {}, ea = t.escopo_adicionado || {};
     const cards = [
-      { ajuda: () => window.App.Legenda.botao('prev_previsibilidade', MET, { rotulo: 'Previsibilidade', mini: true }), label: 'Previsibilidade', val: fmtPct(t.previsibilidade_pct), sub: 'meta ' + meta + '% · entregue do planejado / escopo inicial', ac: fx.cor },
-      { ajuda: () => window.App.Legenda.botao('prev_committed', MET, { rotulo: 'Escopo Inicial', mini: true }), label: 'Escopo Inicial (SPE da baseline)', val: fmtSp(t.committed), sub: 'SPE planejado para a janela (' + ((t.itens || {}).committed || 0) + ' itens)', ac: Charts.cores.primary },
-      { ajuda: () => window.App.Legenda.botao('prev_entregue', MET, { rotulo: 'Entregue do planejado', mini: true }), label: 'Entregue do planejado (SP atuais)', val: fmtSp(t.delivered_planned), sub: 'SP atuais dos itens planejados hoje entregues (' + ((t.itens || {}).delivered_planned || 0) + ' itens)', ac: Charts.cores.positive },
-      { ajuda: () => window.App.Legenda.botao('prev_transbordo', MET, { rotulo: 'Transbordo', mini: true }), label: 'Transbordo', val: fmtSp(tr.sp_baseline) + (tr.pct == null ? '' : ' · ' + fmtPct(tr.pct)), sub: 'SPE replanejado para sprint futura: entregue após a janela + aberto (' + (tr.itens || 0) + ' itens)', ac: Charts.cores.warn },
-      { ajuda: () => window.App.Legenda.botao('prev_variacao', MET, { rotulo: 'Variação de estimativa', mini: true }), label: 'Variação de estimativa', val: fmtVar(t.variacao_estimativa), sub: 'SP atuais − SPE da baseline nos itens entregues do planejado', ac: Charts.cores.purple },
-      { ajuda: () => window.App.Legenda.botao('prev_escopo_adicionado', MET, { rotulo: 'Escopo adicionado', mini: true }), label: 'Escopo adicionado', val: fmtSp(ea.sp), sub: 'SP atuais na janela fora da baseline janelada (' + (ea.itens || 0) + ' itens)', ac: Charts.cores.info },
+      { ajuda: () => window.App.Legenda.botao('prev_previsibilidade', MET, { rotulo: 'Previsibilidade' }), label: 'Previsibilidade', val: fmtPct(t.previsibilidade_pct), sub: 'meta ' + meta + '% · entregue do planejado / escopo inicial', ac: fx.cor },
+      { ajuda: () => window.App.Legenda.botao('prev_committed', MET, { rotulo: 'Escopo Inicial' }), label: 'Escopo Inicial (SPE da baseline)', val: fmtSp(t.committed), sub: 'SPE planejado para a janela (' + ((t.itens || {}).committed || 0) + ' itens)', ac: Charts.cores.primary },
+      { ajuda: () => window.App.Legenda.botao('prev_entregue', MET, { rotulo: 'Entregue do planejado' }), label: 'Entregue do planejado (SP atuais)', val: fmtSp(t.delivered_planned), sub: 'SP atuais dos itens planejados hoje entregues (' + ((t.itens || {}).delivered_planned || 0) + ' itens)', ac: Charts.cores.positive },
+      { ajuda: () => window.App.Legenda.botao('prev_transbordo', MET, { rotulo: 'Transbordo' }), label: 'Transbordo', val: fmtSp(tr.sp_baseline) + (tr.pct == null ? '' : ' · ' + fmtPct(tr.pct)), sub: 'SPE replanejado para sprint futura: entregue após a janela + aberto (' + (tr.itens || 0) + ' itens)', ac: Charts.cores.warn },
+      { ajuda: () => window.App.Legenda.botao('prev_variacao', MET, { rotulo: 'Variação de estimativa' }), label: 'Variação de estimativa', val: fmtVar(t.variacao_estimativa), sub: 'SP atuais − SPE da baseline nos itens entregues do planejado', ac: Charts.cores.purple },
+      { ajuda: () => window.App.Legenda.botao('prev_escopo_adicionado', MET, { rotulo: 'Escopo adicionado' }), label: 'Escopo adicionado', val: fmtSp(ea.sp), sub: 'SP atuais na janela fora da baseline janelada (' + (ea.itens || 0) + ' itens)', ac: Charts.cores.info },
     ];
     const grid = el('div', 'kpi-grid');
     cards.forEach(c => {

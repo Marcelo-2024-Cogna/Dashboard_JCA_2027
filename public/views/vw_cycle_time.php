@@ -139,18 +139,18 @@
     let top = null;
     ETAPAS.forEach(e => { const c = t[e.k].contribuicao; if (c != null && (top === null || c > top.c)) top = { nome: e.nome, c }; });
     const cards = [
-      { ajuda: () => window.App.Legenda.botao('lt_medio', MET, { rotulo: 'Lead time médio', mini: true }), label: 'Lead time médio', val: t.lead_time_medio == null ? '—' : f1(t.lead_time_medio) + ' d',
+      { ajuda: () => window.App.Legenda.botao('lt_medio', MET, { rotulo: 'Lead time médio' }), label: 'Lead time médio', val: t.lead_time_medio == null ? '—' : f1(t.lead_time_medio) + ' d',
         sub: 'dias úteis · Dev + Hom + Impl por item', ac: Charts.cores.purple },
-      { ajuda: () => window.App.Legenda.botao('lt_itens', MET, { rotulo: 'Itens considerados', mini: true }), label: 'Itens considerados', val: nf0.format(t.itens),
+      { ajuda: () => window.App.Legenda.botao('lt_itens', MET, { rotulo: 'Itens considerados' }), label: 'Itens considerados', val: nf0.format(t.itens),
         sub: 'valor entregue na janela' + (t.itens_sem_etapa ? ' · ' + t.itens_sem_etapa + ' sem etapa (fora da média)' : ''), ac: Charts.cores.lilac },
-      { ajuda: () => window.App.Legenda.botao('lt_etapa', MET, { rotulo: 'Etapa que mais pesa', mini: true }), label: 'Etapa que mais pesa', val: top ? top.nome : '—',
+      { ajuda: () => window.App.Legenda.botao('lt_etapa', MET, { rotulo: 'Etapa que mais pesa' }), label: 'Etapa que mais pesa', val: top ? top.nome : '—',
         sub: top && t.lead_time_medio ? f1(top.c) + ' d de ' + f1(t.lead_time_medio) + ' d (' + nf0.format(top.c / t.lead_time_medio * 100) + '%)' : 'sem dados', ac: Charts.cores.lilac },
     ];
     // Entregues sem implantação concluída (sinalização; não altera o lead time)
     const rs = resumoDe(t);
     const semImpl = rs.entregues - rs.concluidas;
     cards.push({
-      ajuda: () => window.App.Legenda.botao('lt_sem_implantacao', MET, { rotulo: 'Entregues sem implantação concluída', mini: true }),
+      ajuda: () => window.App.Legenda.botao('lt_sem_implantacao', MET, { rotulo: 'Entregues sem implantação concluída' }),
       label: '⚠ Entregues sem implantação concluída',
       val: nf0.format(semImpl) + ' de ' + nf0.format(rs.entregues) + (rs.pct_concluidas == null ? '' : ' (' + nf0.format(100 - rs.pct_concluidas) + '%)'),
       sub: rs.pendentes_producao + ' pendentes de produção · ' + rs.sem_fim_outros + ' em outros status · contados como entregues',

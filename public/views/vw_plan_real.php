@@ -107,13 +107,13 @@
     const b = d.barras, dl = d.deltas;
     const pct = (a, t) => (t > 0 ? nf1.format(a / t * 100) + '%' : '—');
     const cards = [
-      { ajuda: () => window.App.Legenda.botao('pr_velocidade', MET, { rotulo: 'Velocidade', mini: true }), label: 'Velocidade', val: fmt(b.velocidade.total),
+      { ajuda: () => window.App.Legenda.botao('pr_velocidade', MET, { rotulo: 'Velocidade' }), label: 'Velocidade', val: fmt(b.velocidade.total),
         sub: 'sustentação ' + fmt(b.velocidade.sustentacao) + ' · capacidade ' + fmt(b.velocidade.capacidade), ac: Charts.cores.info },
-      { ajuda: () => window.App.Legenda.botao('pr_pi_planning', MET, { rotulo: 'PI Planning', mini: true }), label: 'Comprometido no PI Planning', val: fmt(b.pi_planning.total),
+      { ajuda: () => window.App.Legenda.botao('pr_pi_planning', MET, { rotulo: 'PI Planning' }), label: 'Comprometido no PI Planning', val: fmt(b.pi_planning.total),
         sub: pct(b.pi_planning.total, b.velocidade.total) + ' da velocidade (SPE da baseline)', ac: Charts.cores.primary },
-      { ajuda: () => window.App.Legenda.botao('pr_sprint_planning', MET, { rotulo: 'Sprint Planning', mini: true }), label: 'Sprint Planning', val: fmt(b.sprint_planning.total),
+      { ajuda: () => window.App.Legenda.botao('pr_sprint_planning', MET, { rotulo: 'Sprint Planning' }), label: 'Sprint Planning', val: fmt(b.sprint_planning.total),
         sub: 'Δ ' + fmtD(dl.pi_planning_para_sprint_planning.total) + ' vs PI Planning (novas histórias, cancelamentos, remanejamentos)', ac: Charts.cores.purple },
-      { ajuda: () => window.App.Legenda.botao('pr_entregue', MET, { rotulo: 'Entregue', mini: true }), label: 'Entregue', val: fmt(b.entregues.total),
+      { ajuda: () => window.App.Legenda.botao('pr_entregue', MET, { rotulo: 'Entregue' }), label: 'Entregue', val: fmt(b.entregues.total),
         sub: 'Δ ' + fmtD(dl.sprint_planning_para_entregues.total) + ' vs Sprint Planning · ' + pct(b.entregues.total, b.sprint_planning.total) + ' do Sprint Planning', ac: Charts.cores.positive },
     ];
     const grid = el('div', 'kpi-grid');

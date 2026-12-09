@@ -179,7 +179,7 @@
     b.style.marginTop = '6px';
     k.appendChild(b);
     k.style.cursor = 'pointer';
-    k.addEventListener('click', ev => { if (ev.target !== b) abrirFn(b); });
+    k.addEventListener('click', ev => { if (!ev.target.closest('button')) abrirFn(b); });
     return k;
   }
   // Tabela dentro do corpo do modal. Célula: texto ou { t, title }.
@@ -218,6 +218,13 @@
     ab.appendChild(botao);
     container.insertBefore(ab, container.firstChild ? container.firstChild.nextSibling : null);
     return container;
+  }
+
+  // Botão Como é calculado dentro do card KPI, logo abaixo do título (.kpi-label).
+  function legendaNoCard(k, botao) {
+    const lb = k.querySelector('.kpi-label');
+    k.insertBefore(botao, lb ? lb.nextSibling : k.firstChild);
+    return k;
   }
 
   // ── Eficiência: KPI e modal de detalhe ─────────────────────────────────
@@ -610,29 +617,25 @@
           Object.keys(porStatus).map(s => [s, fmt(porStatus[s])]), '340px'),
       }));
     }
+    legendaNoCard(kAnd, window.App.Legenda.botao('andamento', d.metodologia));
     grid.appendChild(kAnd);
     grid.appendChild(kpi('Bloqueados', fmt(g.bloqueado_sp) + ' SP', int(g.itens.bloqueado) + ' itens', Charts.cores.attention));
-    grid.appendChild(kpi('Aceitos', fmt(g.aceitos_sp) + ' SP',
+    const kAce = kpi('Aceitos', fmt(g.aceitos_sp) + ' SP',
       'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), Charts.cores.positive,
-      'Fonte: ' + (g.aceitos_sp_origem === 'velocidade' ? 'Velocidade (= Entregues do Planejado x Realizado)' : 'cálculo local')));
-    grid.appendChild(kpiEfficiency(d));
-    grid.appendChild(kpiFatorCarga(d));
-    grid.appendChild(kpiDebtLoad(d));
+      'Fonte: ' + (g.aceitos_sp_origem === 'velocidade' ? 'Velocidade (= Entregues do Planejado x Realizado)' : 'cálculo local'));
+    grid.appendChild(legendaNoCard(kAce, window.App.Legenda.botao('aceitos', d.metodologia)));
+    grid.appendChild(legendaNoCard(kpiEfficiency(d), window.App.Legenda.botao('efficiency', d.metodologia)));
+    grid.appendChild(legendaNoCard(kpiFatorCarga(d), window.App.Legenda.botao('fator_carga', d.metodologia)));
+    grid.appendChild(legendaNoCard(kpiDebtLoad(d), window.App.Legenda.botao('debt_load', d.metodologia)));
     const cf = g.cancelados_foco;
     const kCanc = kpi('Cancelados na PI', fmt(g.cancelados_pi.sp) + ' SP',
       int(g.cancelados_pi.itens) + ' itens' + (cf ? ' · no foco: ' + fmt(cf.sp) + ' SP em ' + int(cf.itens) + ' itens' : ''), Charts.cores.warnLow);
     const gc = d.gadgets.lista_cancelados;
     if (gc && gc.estado === 'ok') kpiAcao(kCanc, 'Ver itens', origem => abrirCancelados(d, gc, origem));
+    legendaNoCard(kCanc, window.App.Legenda.botao('cancelados', d.metodologia));
     grid.appendChild(kCanc);
     sec.appendChild(grid);
 
-    anexarLegenda(sec, window.App.Legenda.botao('andamento', d.metodologia));
-    const abLeg = sec.children[1];
-    abLeg.appendChild(window.App.Legenda.botao('aceitos', d.metodologia, { rotulo: 'ⓘ Como é calculado: Aceitos' }));
-    abLeg.appendChild(window.App.Legenda.botao('efficiency', d.metodologia, { rotulo: 'ⓘ Como é calculado: Eficiência' }));
-    abLeg.appendChild(window.App.Legenda.botao('fator_carga', d.metodologia, { rotulo: 'ⓘ Como é calculado: Fator de Carga' }));
-    abLeg.appendChild(window.App.Legenda.botao('debt_load', d.metodologia, { rotulo: 'ⓘ Como é calculado: Carga de Dívida' }));
-    abLeg.appendChild(window.App.Legenda.botao('cancelados', d.metodologia, { rotulo: 'ⓘ Como é calculado: Cancelados na PI' }));
     sec.appendChild(el('div', 'pr-sub', 'Total do escopo: ' + fmt(g.total_sp) + ' SP (backlog + em andamento + bloqueado + aceitos; cancelados ficam fora).'));
 
     // Modo PI: itens fora da janela.

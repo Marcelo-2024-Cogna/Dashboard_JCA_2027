@@ -312,6 +312,7 @@ tbody td { padding: 8px 13px; }
 .vg-ajuda:hover { background: var(--thc-cogna-800); border-color: var(--thc-cogna-800); color: var(--thc-surface); }
 .vg-ajuda:focus-visible { outline: 2px solid var(--thc-focus); outline-offset: 2px; }
 .vg-ajuda-mini { padding: 1px 6px; font-size: .7rem; line-height: 1.2; margin-left: 4px; }
+.kpi > .vg-ajuda, .kpi-label .vg-ajuda, .kpi-sub .vg-ajuda { display: table; margin: 3px 0 6px; padding: 1px 6px; font-size: .68rem; line-height: 1.2; max-width: 100%; text-transform: none; letter-spacing: normal; font-weight: 500; }
 .vg-ajuda-mini:focus-visible { outline: 2px solid var(--thc-focus); outline-offset: 2px; }
 canvas.vg-clicavel { cursor: pointer; }
 

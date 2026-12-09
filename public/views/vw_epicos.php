@@ -55,10 +55,10 @@
     const op = (rotulo, mini) => Object.assign({ rotulo, mini }, x);
     const lbl = document.querySelectorAll('#ep-kpis .kpi-label');
     const cheia = (n, chave) => { if (lbl[n]) { lbl[n].appendChild(document.createTextNode(' ')); lbl[n].appendChild(chave); } };
-    cheia(0, window.App.Legenda.botao('ep_total', MET, op('Épicos (com itens)', true)));
-    cheia(1, window.App.Legenda.botao('ep_concluidos', MET, op('Épicos concluídos', true)));
-    cheia(2, window.App.Legenda.botao('ep_risco', MET, op('Épicos em risco', true)));
-    cheia(3, window.App.Legenda.botao('ep_nao_iniciados', MET, op('Épicos não iniciados', true)));
+    cheia(0, window.App.Legenda.botao('ep_total', MET, op('Épicos (com itens)', false)));
+    cheia(1, window.App.Legenda.botao('ep_concluidos', MET, op('Épicos concluídos', false)));
+    cheia(2, window.App.Legenda.botao('ep_risco', MET, op('Épicos em risco', false)));
+    cheia(3, window.App.Legenda.botao('ep_nao_iniciados', MET, op('Épicos não iniciados', false)));
     const tit = id => { const c = document.getElementById(id); return c && c.closest('.ccard') ? c.closest('.ccard').querySelector('h3') : null; };
     const hSp = tit('ep-sp'), hProg = tit('ep-prog');
     if (hSp) { hSp.appendChild(document.createTextNode(' ')); hSp.appendChild(window.App.Legenda.botao('ep_grafico_sp', MET, op('Principais épicos por Story Points', false))); }

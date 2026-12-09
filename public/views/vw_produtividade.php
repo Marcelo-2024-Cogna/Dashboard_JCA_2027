@@ -117,12 +117,12 @@
     const melhor = times[0], pior = times.length > 1 ? times[times.length - 1] : null;
 
     const cards = [];
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_jornada', MET, { rotulo: 'Produtividade da jornada', mini: true }), label: 'Produtividade da jornada', ac: COR_JORNADA,
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_jornada', MET, { rotulo: 'Produtividade da jornada' }), label: 'Produtividade da jornada', ac: COR_JORNADA,
       val: jr && jr.produtividade_ponderada != null ? f2(jr.produtividade_ponderada) + ' h/pt' : '—',
       sub: ref && jr ? ref.desc_pi + ' · ponderada: ' + nf0.format(jr.horas) + ' h ÷ ' + nf0.format(jr.pontos) + ' pts'
         + (jr.produtividade_media_simples != null ? ' · média simples ' + f2(jr.produtividade_media_simples) : '') : 'sem dados' });
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_melhor', MET, { rotulo: 'Melhor time', mini: true }), label: 'Melhor time (menos h/pt)', ac: Charts.cores.positive, val: melhor ? f2(melhor.v) + ' h/pt' : '—', sub: melhor ? melhor.nome : 'sem dados' });
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_pior', MET, { rotulo: 'Pior time', mini: true }), label: 'Pior time (mais h/pt)', ac: Charts.cores.attention, val: pior ? f2(pior.v) + ' h/pt' : '—', sub: pior ? pior.nome : 'sem dados' });
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_melhor', MET, { rotulo: 'Melhor time' }), label: 'Melhor time (menos h/pt)', ac: Charts.cores.positive, val: melhor ? f2(melhor.v) + ' h/pt' : '—', sub: melhor ? melhor.nome : 'sem dados' });
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_pior', MET, { rotulo: 'Pior time' }), label: 'Pior time (mais h/pt)', ac: Charts.cores.attention, val: pior ? f2(pior.v) + ' h/pt' : '—', sub: pior ? pior.nome : 'sem dados' });
 
     let varVal = '—', varSub = 'sem PI anterior com dados', varAc = Charts.cores.lilac;
     if (jr && ja && jr.produtividade_ponderada != null && ja.produtividade_ponderada != null) {
@@ -134,10 +134,10 @@
         + (pct != null ? ' · ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + nf1.format(Math.abs(pct)) + '%' : '');
       varAc = dlt < 0 ? Charts.cores.positive : dlt > 0 ? Charts.cores.warn : Charts.cores.lilac;
     }
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_variacao', MET, { rotulo: 'Variação vs PI anterior', mini: true }), label: 'Variação vs PI anterior', ac: varAc, val: varVal, sub: varSub });
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_variacao', MET, { rotulo: 'Variação vs PI anterior' }), label: 'Variação vs PI anterior', ac: varAc, val: varVal, sub: varSub });
 
     const sg = j.sugestao_proxima_pi;
-    cards.push({ ajuda: () => window.App.Legenda.botao('pd_sugestao', MET, { rotulo: 'Sugestão para a próxima PI', mini: true }), label: 'Sugestão p/ próxima PI', ac: Charts.cores.info, val: sg ? f2(sg.valor) + ' h/pt' : '—',
+    cards.push({ ajuda: () => window.App.Legenda.botao('pd_sugestao', MET, { rotulo: 'Sugestão para a próxima PI' }), label: 'Sugestão p/ próxima PI', ac: Charts.cores.info, val: sg ? f2(sg.valor) + ' h/pt' : '—',
       sub: sg ? 'ponderada da ' + sg.pi_origem + ' (fechada) · somente leitura' : 'nenhuma PI fechada com dados' });
 
     const grid = el('div', 'kpi-grid');
