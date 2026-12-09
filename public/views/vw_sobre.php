@@ -2,11 +2,17 @@
 /**
  * vw_sobre.php — Sobre
  * ────────────────────
- * Exibe o README.md da raiz do projeto (fonte em Markdown) convertido para
- * HTML simples: títulos (#, ##), listas (-), parágrafos, **negrito** e `código`.
+ * Exibe config/sobre.md (fonte em Markdown) convertido para HTML simples:
+ * títulos (#, ##), listas (-), parágrafos, **negrito** e `código`.
  * Todo texto é escapado antes da conversão.
+ *
+ * Por que config/ e não a raiz do projeto: o deploy (deploy/remoto/aplicar_release.sh)
+ * só publica os arquivos dentro de app/ bin/ config/ public/ deploy/ db/; qualquer
+ * arquivo na raiz (como README.md) é ignorado silenciosamente e nunca chega ao
+ * servidor. O README.md da raiz continua existindo só para quem olha o
+ * repositório (preview do GitHub); mantenha os dois em sincronia manualmente.
  */
-$readme = BASE_DIR . '/README.md';
+$readme = BASE_DIR . '/config/sobre.md';
 $md = is_file($readme) ? (string) file_get_contents($readme) : '';
 
 $inline = static function (string $t): string {

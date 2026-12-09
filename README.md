@@ -1,5 +1,10 @@
 # Métricas Jeito Cogna Ágil
 
+> Este arquivo é só para quem olha o repositório (preview do GitHub). A página
+> `/sobre` do dashboard lê `config/sobre.md`, porque o deploy não publica
+> arquivos da raiz do projeto. Ao editar o conteúdo abaixo, repita a edição em
+> `config/sobre.md`.
+
 ## Propósito
 
 Dashboard de métricas ágeis (velocidade, lead time, previsibilidade, produtividade e planejado x realizado) para o acompanhamento das jornadas e dos times da Cogna que seguem o framework ágil da empresa.
