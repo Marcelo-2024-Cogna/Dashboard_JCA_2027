@@ -130,9 +130,9 @@
     const sub = el('div', 'kpi-sub', n > 0
       ? 'Velocidade nos últimos ' + n + ' sprint' + (n > 1 ? 's' : '')
       : 'Sem sprint fechada para calcular a velocidade');
-    sub.appendChild(document.createTextNode(' '));
-    sub.appendChild(window.App.Legenda.botao('velocidade_media', MET, { rotulo: 'Velocidade Média' }));
-    dest.append(big, sub);
+    const bMedia = window.App.Legenda.botao('velocidade_media', MET, { rotulo: 'Velocidade Média' });
+    bMedia.style.marginLeft = 'auto';
+    dest.append(big, bMedia, sub);
     if (n > 0) dest.appendChild(el('div', 'pr-sub', 'Σ concluído ' + fmt(r.soma_concluido_na_media) + ' em ' + n + ' sprint' + (n > 1 ? 's' : '') + ' fechada' + (n > 1 ? 's' : '')));
     head.appendChild(dest);
     card.appendChild(head);

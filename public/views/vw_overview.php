@@ -818,7 +818,7 @@
     const grid = el('div', 'kpi-grid vg-kpi-grid');
     const lista = d.gadgets.lista_sprint_anterior;
     const temLista = !!(lista && lista.estado === 'ok');
-    const comLista = (k, filtro) => (temLista ? kpiAcao(k, 'Ver itens', o => abrirItensSprint(d, filtro, o)) : k);
+    const comLista = (k, filtro) => legendaNoCard(temLista ? kpiAcao(k, 'Ver itens', o => abrirItensSprint(d, filtro, o)) : k, window.App.Legenda.botao('sprint_anterior', d.metodologia));
     grid.appendChild(comLista(kpi('Alocados', fmt(g.alocados_sp) + ' SP', 'passaram pela sprint', Charts.cores.primary), 'todos'));
     grid.appendChild(comLista(kpi('Aceitos na sprint', fmt(g.aceitos_sp) + ' SP',
       'valor ' + fmt(g.aceitos_valor_sp) + ' · sustentação ' + fmt(g.aceitos_sustentacao_sp), Charts.cores.positive), 'aceitos'));
@@ -829,10 +829,9 @@
         int(tr.itens) + ' itens → ' + (tr.para_sprint || '—') + ' · não entregue: ' + fmt(tr.nao_entregue_sp) + ' SP', Charts.cores.purple), 'transbordo'));
     } else {
       const k = kpi('Transbordo', 'n/d', 'indisponível', Charts.cores.purple, tr.motivo || 'Transbordo indisponível para esta sprint.');
-      grid.appendChild(k);
+      grid.appendChild(legendaNoCard(k, window.App.Legenda.botao('sprint_anterior', d.metodologia)));
     }
     sec.appendChild(grid);
-    anexarLegenda(sec, window.App.Legenda.botao('sprint_anterior', d.metodologia));
     sec.appendChild(el('div', 'pr-sub', 'Incidentes/Solicitações: aguardando o módulo de Sustentação.'));
     return sec;
   }
