@@ -70,7 +70,8 @@
   /* Variantes escurecidas para TEXTO (>= 4,5:1 sobre branco) */
   /* v1.7 contraste: --muted-text #5F6B7F (5,39:1 sobre branco, 4,79:1 sobre --surface2)
      no lugar de #718096 (4,02:1); --info-text #2B6CB0 (5,42:1) no lugar de #3182CE (4,03:1) */
-  --muted-text: #5F6B7F;
+  /* Ajuste UI v1.7: #4A5568 (7,53:1 sobre branco, 6,68:1 sobre --surface2), menos cansativo que #5F6B7F */
+  --muted-text: #4A5568;
   --info-text:  #2B6CB0;
   --green-text: #276749;
   --amber-text: #8A6A00;
@@ -113,7 +114,6 @@ body {
   margin-bottom: 14px;
 }
 .brand-logo { display: block; width: 100%; max-width: 190px; height: auto; margin-bottom: 4px; }
-.brand .subtitle { font-size: .72rem; color: var(--muted-text); }
 
 .nav { list-style: none; }
 .nav li { margin: 1px 0; }
@@ -147,16 +147,13 @@ body {
 }
 .header h2 { font-size: 1.05rem; font-weight: 600; }
 .header-title { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
-.app-brand {
-  font-size: .72rem; color: var(--muted-text); font-weight: 600;
-  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-}
-.app-version {
-  font-size: .64rem; font-weight: 700; letter-spacing: .03em;
-  background: var(--thc-nav-selected-bg); color: var(--thc-nav-selected-text);
-  border: 1px solid var(--thc-cogna-200);
-  padding: 1px 8px; border-radius: 20px;
-}
+.app-footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .7rem; color: var(--muted-text); text-align: right; }
+.app-footer a { color: var(--muted-text); text-decoration: underline; }
+.app-footer a:hover { color: var(--thc-cogna-800); }
+.sobre h2.sobre-h:first-child { margin-top: 0; }
+.sobre .sobre-h { margin: 18px 0 8px; font-size: 1rem; }
+.sobre p, .sobre li { font-size: .88rem; line-height: 1.6; }
+.sobre ul { padding-left: 20px; }
 
 .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .filters label { font-size: .72rem; color: var(--muted-text); display: flex; flex-direction: column; gap: 3px; }
@@ -312,7 +309,7 @@ tbody td { padding: 8px 13px; }
   background: transparent; border: 1px solid var(--border); color: var(--text);
   padding: 3px 10px; border-radius: 6px; cursor: pointer; font-size: .74rem;
 }
-.vg-ajuda:hover { background: var(--surface2); }
+.vg-ajuda:hover { background: var(--thc-cogna-800); border-color: var(--thc-cogna-800); color: var(--thc-surface); }
 .vg-ajuda:focus-visible { outline: 2px solid var(--thc-focus); outline-offset: 2px; }
 .vg-ajuda-mini { padding: 1px 6px; font-size: .7rem; line-height: 1.2; margin-left: 4px; }
 .vg-ajuda-mini:focus-visible { outline: 2px solid var(--thc-focus); outline-offset: 2px; }

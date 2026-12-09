@@ -196,6 +196,11 @@ switch (true) {
         $makeViewController()->render('painel');
         break;
 
+    // ── Sobre (README.md) ─────────────────────────────────────────────────
+    case $uri === '/sobre':
+        $makeViewController()->render('sobre');
+        break;
+
     // ── 404 ──────────────────────────────────────────────────────────────
     default:
         http_response_code(404);

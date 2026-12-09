@@ -231,8 +231,10 @@
   // O title existente da célula é preservado (a dica é concatenada).
   function sinalizar(tds, concluido, escopoFinal, emAndamento) {
     const r = window.App.Sinal.classificar('velocidade', concluido, escopoFinal, { emAndamento: !!emAndamento });
+    const atencao = ((window.SINAIS || {}).velocidade || {}).atencao_pct;
     const dica = emAndamento ? 'sprint em andamento: ainda sem avaliação'
-      : (r.nivel === 'neutro' ? 'sem avaliação: ' + r.motivo : r.motivo);
+      : (r.nivel === 'vermelho' ? 'Abaixo do esperado: concluiu menos de ' + atencao + '% do escopo final (' + r.motivo + ')'
+        : (r.nivel === 'neutro' ? 'sem avaliação: ' + r.motivo : r.motivo));
     tds.forEach(td => {
       const atual = td.title;
       window.App.Sinal.aplicar(td, r.nivel, atual ? atual + ' · ' + dica : dica);

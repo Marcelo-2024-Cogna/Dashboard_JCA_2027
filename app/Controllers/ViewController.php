@@ -35,6 +35,7 @@ class ViewController
         'epicos'        => ['vw_epicos.php',        'Status dos Épicos'],
         'sustentacao'   => ['vw_sustain.php',       'Pontos de Sustentação'],
         'painel'        => ['vw_painel.php',        'Painel de Controle'],
+        'sobre'         => ['vw_sobre.php',         'Sobre'],
     ];
 
     public function __construct(string $viewsDir, string $basePath, array $viewData = [])

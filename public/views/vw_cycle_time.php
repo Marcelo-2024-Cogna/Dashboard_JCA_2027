@@ -399,12 +399,12 @@
   function tabelaSecundaria(d) {
     const det = el('details', 'pr-diag');
     det.style.marginTop = '18px';
-    det.appendChild(el('summary', null, 'Detalhes: média nos itens que têm a etapa, P50 e máximo (para avaliar outliers)'));
+    det.appendChild(el('summary', null, 'Detalhes: média apenas dos itens que passaram por cada etapa, mais o valor típico (mediana) e o maior valor observado (para identificar casos fora do padrão)'));
     const { card, tb } = tabelaBase('', 'Média de cada etapa apenas nos itens que a possuem, com o n, e mediana e máximo do lead time por item', 760);
     card.style.marginTop = '10px';
     card.removeChild(card.firstChild);   // sem título (o summary já descreve)
     cabecalho(tb, [['Time', ''], ['Desenvolvimento (n)', 'num'], ['Homologação (n)', 'num'], ['Implantação (n)', 'num'],
-                   ['P50 (mediana)', 'num'], ['Máx.', 'num'], ['Sem etapa', 'num']]);
+                   ['Valor típico (mediana)', 'num'], ['Máx.', 'num'], ['Sem etapa', 'num']]);
     const tbody = el('tbody');
     linhasDaTabela(d).forEach(r => {
       if (r.grupo) { linhaGrupo(tbody, r.grupo, 7); return; }
@@ -425,7 +425,7 @@
     det.appendChild(card);
     const box = el('div');
     box.style.marginTop = '18px';
-    box.appendChild(window.App.Legenda.botao('lt_tabela_secundaria', MET, { rotulo: 'Detalhes: média nos itens que têm a etapa, P50 e máximo' }));
+    box.appendChild(window.App.Legenda.botao('lt_tabela_secundaria', MET, { rotulo: 'Detalhes: média por etapa, mediana e máximo' }));
     det.style.marginTop = '8px';
     box.appendChild(det);
     return box;

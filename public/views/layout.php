@@ -64,7 +64,6 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <aside class="sidebar">
     <div class="brand">
       <img class="brand-logo" src="<?= $base ?>/assets/img/logo-cogna.jpeg" alt="Cogna · Métricas Ágeis" width="1600" height="640" />
-      <div class="subtitle">Jeito Cogna Ágil</div>
     </div>
     <ul class="nav">
       <?php foreach ($menuMain as $sec): $url = $sec === 'overview' ? "$base/" : "$base/metricas/$sec"; ?>
@@ -89,11 +88,8 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <header class="header">
     <div class="header-title">
       <h2><?= htmlspecialchars($pageTitle) ?></h2>
-      <span class="app-brand">Métricas Ágeis · Jeito Cogna Ágil
-        <?php if (!empty($appVersion)): ?><span class="app-version"><?= htmlspecialchars($appVersion) ?></span><?php endif; ?>
-      </span>
     </div>
-    <?php if ($activeSection !== 'painel'): ?>
+    <?php if ($activeSection !== 'painel' && $activeSection !== 'sobre'): ?>
     <div class="filters" id="global-filters">
       <label>Jornada
         <select id="flt-jornada"><option value="">Todas</option></select>
@@ -113,11 +109,15 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
 
   <!-- ── Conteúdo (view da seção) ── -->
   <main class="main" id="main-content">
-    <?php if ($activeSection !== 'painel'): ?>
+    <?php if ($activeSection !== 'painel' && $activeSection !== 'sobre'): ?>
     <!-- Labels destacados dos filtros ativos -->
     <div id="active-filters" class="active-filters"></div>
     <?php endif; ?>
     <?php require $contentView; ?>
+    <footer class="app-footer">
+      <?php if (!empty($appVersion)): ?><span><?= htmlspecialchars($appVersion) ?> · <?= date('Y') ?></span> · <?php endif; ?>
+      <a href="<?= $base ?>/sobre">Sobre</a>
+    </footer>
   </main>
 
 </div>

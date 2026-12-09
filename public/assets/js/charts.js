@@ -27,7 +27,7 @@
     warnText:  '#8A6A00',
     positiveText: '#276749',
     attentionText: '#C53030',
-    mutedText: '#5F6B7F',   // texto/rotulo pequeno (5,39:1 sobre branco)
+    mutedText: '#4A5568',   // texto/rotulo pequeno (7,53:1 sobre branco)
     infoText:  '#2B6CB0',   // fundo de barra com texto branco (5,42:1)
   };
 
