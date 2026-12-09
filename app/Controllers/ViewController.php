@@ -33,7 +33,7 @@ class ViewController
         'plan-real'     => ['vw_plan_real.php',     'Planejado x Realizado'],
         'produtividade' => ['vw_produtividade.php', 'Produtividade'],
         'epicos'        => ['vw_epicos.php',        'Status dos Épicos'],
-        'sustentacao'   => ['vw_sustain.php',       'Pontos de Sustentação'],
+        'sustentacao'   => ['vw_sustain.php',       'Score de Performance'],
         'painel'        => ['vw_painel.php',        'Painel de Controle'],
         'sobre'         => ['vw_sobre.php',         'Sobre'],
     ];

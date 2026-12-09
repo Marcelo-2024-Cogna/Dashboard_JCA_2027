@@ -12,14 +12,14 @@
  * Ícones por seção (emoji, sem dependência de icon-font).
  */
 $icons = [
-    'overview'      => '◼',
+    'overview'      => '🛠',
     'velocidade'    => '🚀',
     'cycle-time'    => '⏱',
     'previsibilidade' => '🔮',
     'plan-real'     => '🎯',
     'produtividade' => '📈',
     'epicos'        => '🗂',
-    'sustentacao'   => '🛠',
+    'sustentacao'   => '🧭',
     'painel'        => '⚙',
 ];
 // Ordem do menu (painel separado por divisória)
