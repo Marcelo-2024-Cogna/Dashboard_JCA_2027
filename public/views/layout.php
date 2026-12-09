@@ -31,6 +31,8 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($pageTitle) ?> · Métricas Ágeis · Jeito Cogna Ágil</title>
+  <link rel="icon" type="image/jpeg" href="<?= $base ?>/assets/img/favicon-cogna.jpeg" />
+  <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/favicon-cogna.jpeg" />
   <link rel="stylesheet" href="<?= $base ?>/assets/css/app.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/app.css') ?>" />
   <!-- Base URL + libs + núcleo JS carregados ANTES do conteúdo, para que os
        scripts inline das views já encontrem window.App e window.Charts. -->
@@ -61,9 +63,7 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <!-- ── Sidebar / Menu ── -->
   <aside class="sidebar">
     <div class="brand">
-      <!-- PLACEHOLDER: substituir pelo SVG oficial do logo Cogna -->
-      <div class="brand-logo" role="img" aria-label="cogna"><span class="brand-dot" aria-hidden="true"></span>cogna</div>
-      <div class="title">Métricas Ágeis</div>
+      <img class="brand-logo" src="<?= $base ?>/assets/img/logo-cogna.jpeg" alt="Cogna · Métricas Ágeis" width="1600" height="640" />
       <div class="subtitle">Jeito Cogna Ágil</div>
     </div>
     <ul class="nav">

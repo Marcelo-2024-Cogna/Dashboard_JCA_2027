@@ -112,13 +112,7 @@ body {
   border-bottom: 1px solid var(--border);
   margin-bottom: 14px;
 }
-.brand-logo {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 1.5rem; font-weight: 700; line-height: 1; letter-spacing: -.02em;
-  color: var(--thc-primary); margin-bottom: 8px;
-}
-.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--thc-focus); flex-shrink: 0; }
-.brand .title { font-size: .92rem; font-weight: 700; line-height: 1.2; }
+.brand-logo { display: block; width: 100%; max-width: 190px; height: auto; margin-bottom: 4px; }
 .brand .subtitle { font-size: .72rem; color: var(--muted-text); }
 
 .nav { list-style: none; }
