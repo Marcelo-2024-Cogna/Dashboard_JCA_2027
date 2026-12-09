@@ -31,7 +31,7 @@ $menuMain = ['overview','velocidade','cycle-time','previsibilidade','plan-real',
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($pageTitle) ?> · Métricas Ágeis · Jeito Cogna Ágil</title>
-  <link rel="icon" type="image/jpeg" href="<?= $base ?>/assets/img/favicon-cogna.jpeg" />
+  <link rel="icon" type="image/png" href="<?= $base ?>/assets/img/favicon-cogna.png" />
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/favicon-cogna.jpeg" />
   <link rel="stylesheet" href="<?= $base ?>/assets/css/app.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/app.css') ?>" />
   <!-- Base URL + libs + núcleo JS carregados ANTES do conteúdo, para que os
